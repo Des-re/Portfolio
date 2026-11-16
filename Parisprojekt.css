@@ -28,15 +28,15 @@ body {
   top: 0;
   bottom: 0;
   left: 0;
-  width: 40vw;
+  width: 42vw;
   overflow: hidden;
 }
 
 .parisprojekt-bild {
   position: absolute;
   top: 50%;
-  left: 65%;
-  width: min(145svh, 1500px);
+  left: 50%;
+  width: min(100vh, 100svh);
   height: auto;
   max-width: none;
   transform: translate(-50%, -50%) rotate(90deg);
@@ -55,15 +55,15 @@ body {
 
 @media (max-width: 600px) {
   .parisprojekt-bildausschnitt {
-    width: 40vw;
+    width: 48vw;
   }
 
   .parisprojekt-bild {
-    width: min(120svh, 1000px);
+    width: min(85vh, 100svh);
   }
 
   .parisprojekt h1 {
-    left: 43%;
+    left: 42%;
     font-size: clamp(16px, 4vw, 24px);
   }
 }
