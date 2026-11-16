@@ -1,0 +1,94 @@
+body {
+    margin: 0;
+    background-color: black;
+}
+
+.navigation {
+  position: absolute;
+  top: 4vh;
+  right: 2.5vw;
+  display: flex;
+  align-items: center;
+  gap: clamp(28px, 3.4vw, 76px);
+  color: white;
+  font-family: krona, Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.navigation span {
+  white-space: nowrap;
+}
+
+.image {
+  position: relative;
+  width: min(100%, 1200px);
+  aspect-ratio: 4 / 3;
+  margin: 32vh auto 0;
+  container-type: inline-size;
+}
+
+.image img {
+  display: block;
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.wort {
+  position: absolute;
+  z-index: 1;
+  visibility: hidden;
+  color: white;
+  font-family: Arial, sans-serif;
+  /* Skaliert mit dem Bild, damit die Beschriftungen ihre Proportionen behalten. */
+  font-size: 1.33cqw;
+  font-weight: 700;
+  white-space: nowrap;
+  text-transform: uppercase;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  opacity: var(--scroll-progress, 0);
+  translate: 0 var(--scroll-offset, 35px);
+  font-family: krona;
+}
+
+a.wort {
+  text-decoration: none;
+  cursor: pointer;
+}
+
+body.words-visible .wort {
+  visibility: visible;
+}
+
+body.no-scroll-animation .wort {
+  opacity: 1;
+}
+
+/* Die Positionen orientieren sich am Screenshot und bleiben am Bild verankert. */
+.wort-skizzenbuch { left: 12.2%; top: 39.8%; }
+.wort-paris-links { left: 18.2%; top: 22.8%; }
+.wort-paris-mitte { left: 39.2%; top: 5.5%; }
+.wort-prepress-mitte { left: 54.3%; top: 5%; }
+.wort-london-mitte { left: 62%; top: 1.8%; }
+.wort-london-rechts { left: 80%; top: 29.6%; }
+.wort-prepress-rechts { right: 10%; top: 52%; }
+
+@media (max-width: 600px) {
+  .navigation {
+    top: 5vh;
+    right: 5vw;
+    left: 5vw;
+    justify-content: flex-end;
+    gap: clamp(16px, 5vw, 28px);
+    font-size: 12px;
+  }
+
+  .image {
+    margin-top: 24vh;
+  }
+}
