@@ -4,66 +4,141 @@
 
 html,
 body {
-  min-height: 100%;
+  width: 100%;
+  height: 100%;
   margin: 0;
+  overflow: hidden;
+  background: #000;
 }
 
 body {
-  overflow: hidden;
-  background: #000;
   color: #fff;
   font-family: krona, Arial, sans-serif;
 }
 
+.navigation {
+  position: fixed;
+  z-index: 10;
+  top: 4vh;
+  right: 2.5vw;
+  display: flex;
+  align-items: center;
+  gap: clamp(28px, 3.4vw, 76px);
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.navigation a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.navigation a,
+.navigation span {
+  white-space: nowrap;
+}
+
 .parisprojekt {
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+  height: 100svh;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+
+.parisprojekt::-webkit-scrollbar {
+  display: none;
+}
+
+.projektfolie {
   position: relative;
-  width: 100%;
-  min-height: 100vh;
-  min-height: 100svh;
+  flex: 0 0 100vw;
+  width: 100vw;
+  height: 100vh;
+  height: 100svh;
   overflow: hidden;
 }
 
-.parisprojekt-bildausschnitt {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: 42vw;
-  overflow: hidden;
+.projektfolie-zwei {
+  flex-basis: 200vw;
+  width: 200vw;
 }
 
-.parisprojekt-bild {
+.startbild {
   position: absolute;
   top: 50%;
-  left: 50%;
-  width: min(100vh, 100svh);
-  height: auto;
+  left: 0;
+  z-index: 2;
+  height: 100vh;
+  height: 100svh;
+  width: auto;
   max-width: none;
-  transform: translate(-50%, -50%) rotate(90deg);
+  transform: translateY(-50%);
 }
 
-.parisprojekt h1 {
+.projektfolie h1 {
   position: absolute;
   top: 50%;
   left: 40%;
+  z-index: 1;
   margin: 0;
   transform: translateY(-50%);
   font-size: clamp(24px, 3vw, 44px);
   font-weight: 700;
   white-space: nowrap;
+  text-transform: uppercase;
+  opacity: var(--titel-transparenz, 0);
+  translate: var(--titel-versatz, -100%) 0;
+}
+
+.parisprojekt.titel-einrasten .projektfolie-start h1 {
+  transition:
+    opacity 1.2s cubic-bezier(0.42, 0, 0.58, 1),
+    translate 1.2s cubic-bezier(0.42, 0, 0.58, 1);
+}
+
+.projektbild {
+  position: absolute;
+  top: 58%;
+  left: 45%;
+  width: min(97vw, 1800px);
+  max-height: 120vh;
+  max-height: 120svh;
+  object-fit: contain;
+  transform: translate(-50%, -50%);
+}
+
+.innenbild {
+  width: min(97vw, 1800px);
+}
+
+.projektfolie-zwei .coverbild {
+  left: 50%;
+  width: min(130vw, 2400px);
 }
 
 @media (max-width: 600px) {
-  .parisprojekt-bildausschnitt {
-    width: 48vw;
+  .navigation {
+    top: 5vh;
+    right: 5vw;
+    left: 5vw;
+    justify-content: flex-end;
+    gap: clamp(16px, 5vw, 28px);
+    font-size: 12px;
   }
 
-  .parisprojekt-bild {
-    width: min(85vh, 100svh);
-  }
-
-  .parisprojekt h1 {
+  .projektfolie h1 {
     left: 42%;
     font-size: clamp(16px, 4vw, 24px);
+  }
+
+  .projektbild,
+  .innenbild {
+    width: min(110vw, 1000px);
+    max-height: 96svh;
   }
 }
