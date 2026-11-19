@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Just around the Corner – Désirée Schwer</title>
   <link rel="stylesheet" href="Parisprojekt.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
 </head>
 <body>
   <nav class="navigation" aria-label="Hauptnavigation">
@@ -12,21 +13,24 @@
     <a href="About.html">ABOUT ME</a>
     <a href="mailto:Desiree_Schwer@sluz.ch">KONTAKTE</a>
   </nav>
-  <main class="parisprojekt" id="galerie" tabindex="0" aria-label="Just around the Corner Galerie">
-    <section class="projektfolie projektfolie-start">
+  <main class="parisprojekt swiper" id="galerie" tabindex="0" aria-label="Just around the Corner Galerie">
+    <div class="swiper-wrapper">
+    <section class="projektfolie projektfolie-start swiper-slide">
       <img class="startbild" src="Bildschirmfoto 2026-11-16 um 10.53.05.png" alt="Aufgeschlagenes Buch mit aufgefächerten Seiten">
       <h1>Just around the Corner</h1>
     </section>
-    <section class="projektfolie projektfolie-zwei">
+    <section class="projektfolie projektfolie-zwei swiper-slide">
       <img class="projektbild coverbild" src="parisprojekt-cover.png" alt="Gestaltetes Buch Passage Choiseul">
     </section>
-    <section class="projektfolie">
+    <section class="projektfolie swiper-slide">
       <img class="projektbild innenbild" src="parisprojekt-innenansicht.png" alt="Doppelseite des gestalteten Buches">
       <p class="projektbeschreibung">
         Was liegt hinter der Fassade, die nicht mehr als ein Schein ist, eine Verzerrung unserer Wirklichkeit. Ab wann wird Selbstoptimierung nicht mehr zum Streben nach Verbesserung, sondern zu einem Prozess, der mehr nimmt, als er einem gibt? Das Plakat zeigt ein verzerrtes Bild einer Frau hinter einem Glas. Es ist eine Barriere zwischen dem Betrachter und ihr, eine Fassade, die sie aufhält. Die Fotografien, die ich durch ein Wasserglas hindurch aufgenommen habe, verzerren das Gesicht des Models.
       </p>
     </section>
+    </div>
   </main>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
   <script src="Parisprojekt.js" defer></script>
 </body>
 </html>

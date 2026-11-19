@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Parisprojekt – Désirée Schwer</title>
   <link rel="stylesheet" href="Parisprojekt.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
 </head>
 <body>
   <nav class="navigation" aria-label="Hauptnavigation">
@@ -12,8 +13,9 @@
     <a href="About.html">ABOUT ME</a>
     <a href="mailto:Desiree_Schwer@sluz.ch">KONTAKTE</a>
   </nav>
-  <main class="parisprojekt" id="galerie" tabindex="0" aria-label="Parisprojekt-Galerie">
-    <section class="projektfolie projektfolie-start">
+  <main class="parisprojekt swiper" id="galerie" tabindex="0" aria-label="Parisprojekt-Galerie">
+    <div class="swiper-wrapper">
+    <section class="projektfolie projektfolie-start swiper-slide">
       <img
         class="startbild"
         src="Bildschirmfoto 2026-11-16 um 10.53.05.png"
@@ -22,25 +24,35 @@
       <h1>Die Welt dazwischen</h1>
     </section>
 
-    <section class="projektfolie projektfolie-zwei">
-      <img
-        class="projektbild coverbild"
-        src="parisprojekt-cover.png"
-        alt="Gestaltetes Buch Passage Choiseul"
-      >
+    <section class="projektfolie swiper-slide">
+      <img class="projektbild" src="NANANANA.png" alt="Projektbild">
     </section>
-
-    <section class="projektfolie">
-      <img
-        class="projektbild innenbild"
-        src="parisprojekt-innenansicht.png"
-        alt="Doppelseite des gestalteten Buches"
-      >
+    <section class="projektfolie swiper-slide">
+      <img class="projektbild" src="06-05-DésiréeSchwer-52 Kopie.png" alt="Weitere Buchseite aus Die Welt dazwischen">
+    </section>
+    <section class="projektfolie swiper-slide">
+      <img class="projektbild" src="06-05-DésiréeSchwer-51 Kopie.png" alt="Weitere Buchseite aus Die Welt dazwischen">
+    </section>
+    <section class="projektfolie swiper-slide">
+      <img class="projektbild" src="06-05-DésiréeSchwer-50 Kopie.png" alt="Weitere Buchseite aus Die Welt dazwischen">
+    </section>
+    <section class="projektfolie swiper-slide">
+      <img class="projektbild" src="06-05-DésiréeSchwer-47 Kopie.png" alt="Weitere Buchseite aus Die Welt dazwischen">
+    </section>
+    <section class="projektfolie swiper-slide">
+      <img class="projektbild" src="06-05-DésiréeSchwer-45 Kopie.png" alt="Weitere Buchseite aus Die Welt dazwischen">
+    </section>
+    <section class="projektfolie swiper-slide">
+      <img class="projektbild" src="06-05-DésiréeSchwer-53 Kopie.png" alt="Weitere Buchseite aus Die Welt dazwischen">
+    </section>
+    <section class="projektfolie swiper-slide">
       <p class="projektbeschreibung">
         Was liegt hinter der Fassade, die nicht mehr als ein Schein ist, eine Verzerrung unserer Wirklichkeit. Ab wann wird Selbstoptimierung nicht mehr zum Streben nach Verbesserung, sondern zu einem Prozess, der mehr nimmt, als er einem gibt? Das Plakat zeigt ein verzerrtes Bild einer Frau hinter einem Glas. Es ist eine Barriere zwischen dem Betrachter und ihr, eine Fassade, die sie aufhält. Die Fotografien, die ich durch ein Wasserglas hindurch aufgenommen habe, verzerren das Gesicht des Models.
       </p>
     </section>
+    </div>
   </main>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
   <script src="Parisprojekt.js" defer></script>
 </body>
 </html>
