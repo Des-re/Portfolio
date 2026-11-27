@@ -37,3 +37,4 @@ function scheduleRevealUpdate() {
 window.addEventListener("scroll", scheduleRevealUpdate, { passive: true });
 window.addEventListener("resize", scheduleRevealUpdate);
 revealWordsOnScroll();
+

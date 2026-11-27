@@ -44,7 +44,7 @@ if (gallery && window.Swiper) {
       // Nur die Strecke des Startbild-Containers steuert die Titelanimation.
       const containerWidth = startImageContainer.offsetWidth;
       const scrolledDistance = Math.min(containerWidth, Math.max(0, -swiper.translate));
-      const progress = containerWidth > 0 ? scrolledDistance / containerWidth : 0;
+      const progress = containerWidth  > 0 ? scrolledDistance / containerWidth *2.5: 0;
       startTitleAnimation.progress(progress);
     }
 
@@ -79,7 +79,13 @@ if (gallery && window.Swiper) {
         createStartTitleAnimation();
         updateTitle(swiper);
       },
-      setTranslate: updateTitle,
+      setTranslate(swiper) {
+        updateTitle(swiper);
+        if(swiper.translate < -415){
+          
+        }
+        console.log(swiper.translate);
+      },
       resize(swiper) {
         createStartTitleAnimation();
         updateTitle(swiper);
@@ -95,3 +101,4 @@ if (gallery && window.Swiper) {
     }, { once: true });
   }
 }
+
