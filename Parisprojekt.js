@@ -16,7 +16,7 @@ if (gallery && window.Swiper) {
     const imageWidth = startImage.clientHeight * startImage.naturalWidth / startImage.naturalHeight;
     // Die violette Zielzone reicht vom rechten Bildrand bis zum rechten Rand
     // der Startfolie. Für ihre Mitte ziehen wir die halbe Textbreite ab.
-    const remainingSpace = Math.max(0, startSlide.clientWidth - imageWidth);
+    const remainingSpace = Math.max(0, startSlide.clientWidth * 1.5 - imageWidth);
     const movement = Math.max(0, (remainingSpace - titleGroup.offsetWidth) / 2);
 
     startTitleAnimation?.kill();
@@ -42,9 +42,14 @@ if (gallery && window.Swiper) {
   function updateTitle(swiper) {
     if (startTitleAnimation && startImageContainer) {
       // Nur die Strecke des Startbild-Containers steuert die Titelanimation.
+      
       const containerWidth = startImageContainer.offsetWidth;
       const scrolledDistance = Math.min(containerWidth, Math.max(0, -swiper.translate));
-      const progress = containerWidth  > 0 ? scrolledDistance / containerWidth *2.5: 0;
+      const progress = containerWidth  > 0 ? scrolledDistance / containerWidth: 0;
+
+      console.log("containerwidth", containerWidth);
+      console.log("scrolledDistance", scrolledDistance);
+      console.log("progress", progress);
       startTitleAnimation.progress(progress);
     }
 
@@ -81,10 +86,6 @@ if (gallery && window.Swiper) {
       },
       setTranslate(swiper) {
         updateTitle(swiper);
-        if(swiper.translate < -415){
-          
-        }
-        console.log(swiper.translate);
       },
       resize(swiper) {
         createStartTitleAnimation();
