@@ -2,6 +2,11 @@
   box-sizing: border-box;
 }
 
+:root {
+  --galerie-abstand-bilder: 5%;
+  --galerie-abstand-erstes-bild: 0;
+}
+
 html,
 body {
   width: 100%;
@@ -15,9 +20,7 @@ body {
   color: #fff;
 }
 
-:root {
-  --galerie-abstand-bilder: 5%;
-}
+
 
 .navigation {
   position: fixed;
@@ -30,6 +33,7 @@ body {
   color: white;
   font-size: var(--font-size-navigation);
   font-weight: 400;
+  text-transform: lowercase;
   font-variant-caps: small-caps;
   letter-spacing: var(--letter-spacing-navigation);
 }
@@ -63,7 +67,7 @@ body {
   width: auto;
   height: 100%;
   height: 100%;
-  margin: 0;
+  margin-block: 0;
   overflow: visible;
   padding-top: 4%;
 }
@@ -72,8 +76,13 @@ body {
   align-items: flex-end;
 }
 
-#galerie .swiper-slide:not(:first-child) {
+.parisprojekt .swiper-slide:not(:first-child) {
   margin-left: var(--galerie-abstand-bilder);
+}
+
+/* Das erste Bild bekommt einen eigenen Versatz; danach gilt der normale Abstand. */
+.parisprojekt .projektfolie-start + .swiper-slide {
+  margin-left: var(--galerie-abstand-erstes-bild);
 }
 
 #galerie .textfolie {
@@ -91,11 +100,11 @@ body {
 
 #galerie .titel-folie {
   --titelbild-breite: 38vw;
-  width: 100vw;
+  width: calc(100vw - 15vh);
 }
 
 #galerie .titel-folie .startbild {
-  width: 100%;
+  width: 110%;
   height: 100%;
   max-width: none;
   max-height: 100vh;
@@ -103,6 +112,7 @@ body {
   align-self: flex-end;
   object-fit: contain;
   object-position: left top;
+  clip-path: inset(0 9.1% 0 0);
 }
 
 #galerie .abschlussfolie {
@@ -146,6 +156,10 @@ body {
   transform: none;
 }
 
+.startbild-container {
+  position: relative;
+}
+
 #galerie .projektfolie h1 {
   position: absolute;
   top: 50%;
@@ -164,7 +178,7 @@ body {
 #galerie .projektfolie-start.titel-folie .titelgruppe {
   position: absolute;
   top: 50%;
-  left: calc((var(--titelbild-breite) + 100vw + var(--galerie-abstand-bilder)) / 2);
+  right: 0;
   z-index: 1;
   display: flex;
   flex-direction: column;
@@ -175,9 +189,10 @@ body {
   margin: 0;
   color: #fff;
   text-align: center;
-  opacity: var(--titel-transparenz, 0);
-  transform: translate(-50%, -50%);
-  translate: var(--titel-versatz, -100%) 0;
+  opacity: 1;
+  transform: translateY(-50%);
+  translate: none;
+  opacity: 0.1;
 }
 
 #galerie .projektfolie-start.titel-folie .titelgruppe h1 {
@@ -186,7 +201,7 @@ body {
   left: auto;
   margin: 0;
   color: var(--color-text-site);
-  font-size: var(--font-size-title);
+  font-size: calc(var(--font-size-title) * 0.8);
   font-weight: 400;
   line-height: normal;
   letter-spacing: var(--letter-spacing-title);
@@ -203,7 +218,7 @@ body {
   margin: 0;
   color: #fff;
   font-size: var(--font-size-subtitle);
-  font-weight: 400;
+  font-weight: 100;
   line-height: normal;
   letter-spacing: var(--letter-spacing-subtitle);
   text-align: center;
@@ -219,7 +234,7 @@ body {
   width: auto;
   height: 100%;
   max-width: none;
-  max-height: 100svh;
+  max-height: 100%;
   object-fit: contain;
   transform: none;
 }

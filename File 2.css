@@ -13,6 +13,7 @@ body {
   color: white;
   font-size: var(--font-size-navigation);
   font-weight: 400;
+  text-transform: lowercase;
   font-variant-caps: small-caps;
   letter-spacing: var(--letter-spacing-navigation);
 }
