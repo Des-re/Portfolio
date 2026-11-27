@@ -16,7 +16,7 @@ body {
 }
 
 :root {
-  --galerie-abstand-bilder: -5%;
+  --galerie-abstand-bilder: 5%;
 }
 
 .navigation {
@@ -61,10 +61,15 @@ body {
   align-items: center;
   flex-shrink: 0;
   width: auto;
-  height: calc(100vh - 120px);
-  height: calc(100svh - 120px);
-  margin: 120px 0;
+  height: 100%;
+  height: 100%;
+  margin: 0;
   overflow: visible;
+  padding-top: 4%;
+}
+
+#galerie .projektfolie:not(.projektfolie-start):not(.abschlussfolie) {
+  align-items: flex-end;
 }
 
 #galerie .swiper-slide:not(:first-child) {
@@ -81,6 +86,7 @@ body {
   height: 100vh;
   height: 100svh;
   margin-block: 0;
+  padding-top: 0;
 }
 
 #galerie .titel-folie {
@@ -89,8 +95,14 @@ body {
 }
 
 #galerie .titel-folie .startbild {
-  max-width: var(--titelbild-breite);
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: 100vh;
+  max-height: 100svh;
+  align-self: flex-end;
   object-fit: contain;
+  object-position: left top;
 }
 
 #galerie .abschlussfolie {
@@ -101,13 +113,14 @@ body {
 
 #galerie .abschlussfolie .projektbild {
   z-index: 2;
-  max-width: var(--titelbild-breite);
-  max-height: 100svh;
 }
 
 #galerie .projektfolie.abschlussfolie.titel-folie h1 {
-  left: calc((var(--titelbild-breite) + 100vw) / 2);
-  transform: translate(-50%, -50%);
+  left: calc(var(--titelbild-breite) + 2vw);
+  max-width: calc(100vw - var(--titelbild-breite) - 4vw);
+  text-align: left;
+  white-space: normal;
+  transform: translateY(-50%);
 }
 
 #galerie .abschlussfolie.titel-folie h1 {
@@ -127,7 +140,7 @@ body {
   left: 0;
   z-index: 2;
   height: 100%;
-  max-height: 100svh;
+  max-height: 100%;
   width: auto;
   max-width: none;
   transform: none;
@@ -197,7 +210,8 @@ body {
   font-variant-caps: normal;
 }
 
-#galerie .projektbild {
+#galerie .projektbild,
+#galerie .projektbild_1 {
   position: relative;
   top: auto;
   left: auto;
@@ -205,7 +219,7 @@ body {
   width: auto;
   height: 100%;
   max-width: none;
-  max-height: calc(100svh - 120px);
+  max-height: 100svh;
   object-fit: contain;
   transform: none;
 }
@@ -246,12 +260,16 @@ body {
     font-size: clamp(16px, 4vw, 24px);
   }
 
-  #galerie .titel-folie .startbild {
-    max-width: var(--titelbild-breite);
-  }
-
   #galerie .titel-folie {
     --titelbild-breite: 40vw;
+  }
+
+  #galerie .titel-folie .startbild {
+    max-height: 100svh;
+  }
+
+  #galerie .projektbild {
+    max-height: calc(100svh - 10vh);
   }
 
   #galerie .textfolie .projektbeschreibung { width: 80vw; }
