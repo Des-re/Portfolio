@@ -1,6 +1,8 @@
 body {
+    position: relative;
     margin: 0;
     background-color: black;
+    height: 130vh;
 }
 
 .navigation {
@@ -29,10 +31,12 @@ body {
 }
 
 .image {
-  position: relative;
-  width: min(100%, 1200px);
-  aspect-ratio: 4 / 3;
-  margin: 32vh auto 0;
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: min(130%, 1500px);
+  aspect-ratio: 2809 / 1579;
+  transform: translateX(-50%);
   container-type: inline-size;
 }
 
@@ -54,8 +58,9 @@ body {
   /* Skaliert mit dem Bild, damit die Beschriftungen ihre Proportionen behalten. */
   font-size: 1.33cqw;
   font-weight: 700;
+  letter-spacing: 0.06em;
   white-space: nowrap;
-  text-transform: uppercase;
+  text-transform: none;
   writing-mode: vertical-rl;
   transform: rotate(180deg);
   opacity: var(--scroll-progress, 0);
@@ -76,13 +81,23 @@ body.no-scroll-animation .wort {
 }
 
 /* Die Positionen orientieren sich am Screenshot und bleiben am Bild verankert. */
-.wort-skizzenbuch { left: 12.2%; top: 39.8%; }
-.wort-paris-links { left: 18.2%; top: 22.8%; }
-.wort-paris-mitte { left: 39.2%; top: 5.5%; }
-.wort-prepress-mitte { left: 54.3%; top: 5%; }
-.wort-london-mitte { left: 62%; top: 1.8%; }
-.wort-london-rechts { left: 80%; top: 29.6%; }
-.wort-prepress-rechts { right: 10%; top: 52%; }
+.wort-skizzenbuch { left: 10%; top: 27%; }
+.wort-paris-links { left: 21%; top: 25%; }
+.wort-paris-mitte { left: 30.5%; top: 3%; }
+.wort-paris-links span:first-child,
+.wort-paris-mitte span:first-child {
+  position: relative;
+  top: -15%;
+}
+.wort-prepress-mitte { left: 50%; top: -9%; }
+.wort-london-mitte { left: 57.7%; top: -7.5%; }
+.wort-london-mitte span:nth-of-type(2) {
+  position: relative;
+  top: 8%;
+}
+.wort-london-rechts { left: 74.8%; top: 5%; }
+.wort-prepress-rechts { right: 13%; top: 26%; }
+.wort-licht-farbe-form { right: 5%; top: 48.5%; }
 
 @media (max-width: 600px) {
   .navigation {
@@ -95,6 +110,6 @@ body.no-scroll-animation .wort {
   }
 
   .image {
-    margin-top: 24vh;
+    width: 100%;
   }
 }

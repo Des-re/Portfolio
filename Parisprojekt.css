@@ -5,6 +5,7 @@
 :root {
   --galerie-abstand-bilder: 5%;
   --galerie-abstand-erstes-bild: 0;
+  --galerie-farbe-platzhalter: #666;
 }
 
 html,
@@ -48,11 +49,32 @@ body {
   white-space: nowrap;
 }
 
-#galerie.parisprojekt {
+.parisprojekt {
   width: 100vw;
   height: 100vh;
   height: 100svh;
   overflow: hidden;
+}
+
+/* Diese Galerie scrollt nativ im Browser und braucht keine zusätzliche Bibliothek. */
+.licht-farbe-form {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+}
+
+.licht-farbe-form .swiper-wrapper {
+  display: flex;
+  width: max-content;
+  height: 100%;
+}
+
+.licht-farbe-form .swiper-slide {
+  scroll-snap-align: start;
+}
+
+.licht-farbe-form .projektfolie-start.titel-folie .titelgruppe {
+  opacity: 1;
 }
 
 #galerie .swiper-wrapper {
@@ -237,6 +259,12 @@ body {
   max-height: 100%;
   object-fit: contain;
   transform: none;
+}
+
+.platzhalterbild {
+  flex: 0 0 85vw;
+  height: 100%;
+  background-color: var(--galerie-farbe-platzhalter);
 }
 
 #galerie .innenbild {
