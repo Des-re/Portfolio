@@ -11,16 +11,26 @@ if (gallery && window.Swiper) {
 
   function createStartTitleAnimation() {
     if (!startImageContainer || !startImage || !titleGroup || !window.gsap || !startImage.naturalWidth) return;
-
-    // Die Bildbreite folgt dem natürlichen Seitenverhältnis des Bildes.
-    const imageWidth = startImage.clientHeight * startImage.naturalWidth / startImage.naturalHeight;
-    // Die violette Zielzone reicht vom rechten Bildrand bis zum rechten Rand
-    // der Startfolie. Für ihre Mitte ziehen wir die halbe Textbreite ab.
-    const remainingSpace = Math.max(0, startSlide.clientWidth * 1.5 - imageWidth);
-    const movement = Math.max(0, (remainingSpace - titleGroup.offsetWidth) / 2);
+    const secondImageSlide = Array.from(gallery.querySelectorAll(".swiper-slide"))
+      .find((slide) => slide !== startSlide && slide.querySelector(".projektbild, .platzhalterbild"));
+    if (!secondImageSlide) return;
 
     startTitleAnimation?.kill();
     window.gsap.set(titleGroup, { x: 0, opacity: 0 });
+
+    // Bei object-fit: contain ist die sichtbare Bildbreite höchstens so breit
+    // wie die Bildbox und folgt sonst dem Seitenverhältnis der Originaldatei.
+    const imageWidth = Math.min(
+      startImage.clientWidth,
+      startImage.clientHeight * startImage.naturalWidth / startImage.naturalHeight
+    );
+    const imageRight = startImage.getBoundingClientRect().left + imageWidth;
+    const secondImageLeft = secondImageSlide.getBoundingClientRect().left;
+    const titleRect = titleGroup.getBoundingClientRect();
+    // Die Titelmitte landet genau zwischen dem ersten Bildrand und dem zweiten Bildrand.
+    const targetCenter = (imageRight + secondImageLeft) / 2;
+    const movement = targetCenter - (titleRect.left + titleRect.width / 2);
+
     startTitleAnimation = window.gsap.timeline({ paused: true });
     startTitleAnimation.to(titleGroup, {
       x: movement,
@@ -101,5 +111,11 @@ if (gallery && window.Swiper) {
       updateTitle(swiper);
     }, { once: true });
   }
+
+  // Nach dem Laden der Schrift stimmt auch die gemessene Titelbreite.
+  document.fonts.ready.then(() => {
+    createStartTitleAnimation();
+    updateTitle(swiper);
+  });
 }
 
