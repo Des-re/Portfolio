@@ -6,7 +6,7 @@
   <title>Wie lange noch Real? – Désirée Schwer</title>
   <link rel="stylesheet" href="typography.css">
   <link rel="stylesheet" href="Parisprojekt.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+  <link rel="stylesheet" href="vendor/swiper-11.2.10/swiper-bundle.min.css">
 </head>
 <body>
   <nav class="navigation" aria-label="Hauptnavigation">
@@ -17,21 +17,47 @@
   <main class="parisprojekt swiper" id="galerie" tabindex="0" aria-label="Wie lange noch Real? Galerie">
     <div class="swiper-wrapper">
     <section class="projektfolie projektfolie-start titel-folie swiper-slide">
-      <img class="startbild" src="Bildschirmfoto 2026-11-16 um 10.53.05.png" alt="Aufgeschlagenes Buch mit aufgefächerten Seiten">
-      <h1>Wie lange noch Real?</h1>
+      <div class="startbild-container">
+        <img
+          class="startbild"
+          src="Reprofotografien_Kopie/06-05-DésiréeSchwer-6 Kopie.webp"
+          alt="Schwarzweisse Fotografie eines aufgefächerten Buches mit dem Schriftzug ‹Passage choisie›"
+          width="607"
+          height="1261"
+        >
+      </div>
+
+        <div class="titelgruppe">
+          <h1>Wie lange noch Real?</h1>
+          <p class="projekttitel-untertitel">Editorial 2025</p>
+        </div>
     </section>
-    <section class="projektfolie projektfolie-zwei swiper-slide">
-      <img class="projektbild coverbild" src="parisprojekt-cover.png" alt="Gestaltetes Buch Passage Choiseul">
+
+    <section class="projektfolie swiper-slide">
+      <img class="projektbild" src="Reprofotografien_Kopie/Parisprojekt/Endprodukt/Cover Kopie.jpg" alt="Parisprojekt Cover" width="2700" height="4000" loading="lazy">
+    </section>
+    <section class="projektfolie textfolie swiper-slide">
+      <p class="projektbeschreibung">
+        Ein Buch, das von einer Welt zwischen Realität und Fantasie erzählt. Ein Ort, an dem die Zeit still zu stehen scheint und alles wie ein seltsamer Traum wirkt. Das Layout erinnert an ein Märchenbuch und soll eine fast magische Atmosphäre schaffen. Mit seinem ornamentalen Buchcover und der Gestaltung, die durch die verschiedenen Läden der Passage Choiseul in Paris führt, scheint es aus einer anderen Zeit zu stammen.
+      </p>
     </section>
     <section class="projektfolie swiper-slide">
-      <img class="projektbild innenbild" src="parisprojekt-innenansicht.png" alt="Doppelseite des gestalteten Buches">
-      <p class="projektbeschreibung">
-        Was liegt hinter der Fassade, die nicht mehr als ein Schein ist, eine Verzerrung unserer Wirklichkeit. Ab wann wird Selbstoptimierung nicht mehr zum Streben nach Verbesserung, sondern zu einem Prozess, der mehr nimmt, als er einem gibt? Das Plakat zeigt ein verzerrtes Bild einer Frau hinter einem Glas. Es ist eine Barriere zwischen dem Betrachter und ihr, eine Fassade, die sie aufhält. Die Fotografien, die ich durch ein Wasserglas hindurch aufgenommen habe, verzerren das Gesicht des Models.
-      </p>
+      <img class="projektbild" src="Reprofotografien_Kopie/Parisprojekt/Endprodukt/Unbenannt-4 Kopie 2.jpg" alt="Parisprojekt Bild 3" width="5300" height="4000" loading="lazy">
+    </section>
+    <section class="projektfolie swiper-slide">
+      <img class="projektbild" src="Reprofotografien_Kopie/Parisprojekt/Endprodukt/Unbenannt-7 Kopie 2.jpg" alt="Parisprojekt Bild 4" width="5300" height="4000" loading="lazy">
+    </section>
+    <section class="projektfolie swiper-slide">
+      <img class="projektbild" src="Reprofotografien_Kopie/Parisprojekt/Endprodukt/Unbenannt-6 Kopie 2.jpg" alt="Parisprojekt Bild 5" width="5300" height="4000" loading="lazy">
+    </section>
+    <section class="projektfolie abschlussfolie titel-folie swiper-slide">
+      <img class="projektbild projektbild_1" src="Reprofotografien_Kopie/Parisprojekt/Endprodukt/unbenannt-8-kopie-3.jpg" alt="Parisprojekt Bild 6" width="1200" height="923" loading="lazy">
+      <h1>Entwurfsprozess</h1>
     </section>
     </div>
   </main>
-  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
+  <script src="vendor/gsap-3.15.0/gsap.min.js" defer></script>
+  <script src="vendor/swiper-11.2.10/swiper-bundle.min.js" defer></script>
   <script src="Parisprojekt.js" defer></script>
 </body>
 </html>
