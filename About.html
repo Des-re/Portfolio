@@ -3,28 +3,52 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About me – Désirée Schwer</title>
+  <title>About Me – Désirée Schwer</title>
   <link rel="stylesheet" href="typography.css">
+  <link rel="stylesheet" href="vendor/swiper-11.2.10/swiper-bundle.min.css">
   <link rel="stylesheet" href="Parisprojekt.css">
 </head>
 <body>
   <nav class="navigation" aria-label="Hauptnavigation">
     <a href="index.html">Projekte</a>
-    <a href="About.html">About me</a>
+    <a href="About.html" aria-current="page">About me</a>
     <a href="mailto:Desiree_Schwer@sluz.ch">Kontakt</a>
   </nav>
-  <main class="parisprojekt" id="galerie" tabindex="0" aria-label="About-Galerie">
-    <section class="projektfolie projektfolie-start">
-      <img class="startbild" src="Bildschirmfoto 2026-11-16 um 10.53.05.png" alt="Aufgeschlagenes Buch mit aufgefächerten Seiten">
-      <h1>About me</h1>
-    </section>
-    <section class="projektfolie projektfolie-zwei">
-      <img class="projektbild coverbild" src="parisprojekt-cover.png" alt="Gestaltetes Buch Passage Choiseul">
-    </section>
-    <section class="projektfolie">
-      <img class="projektbild innenbild" src="parisprojekt-innenansicht.png" alt="Doppelseite des gestalteten Buches">
-    </section>
+  <main class="parisprojekt swiper" id="galerie" tabindex="0" aria-label="About-Me-Galerie">
+    <div class="swiper-wrapper">
+      <section class="projektfolie projektfolie-start titel-folie swiper-slide">
+        <div class="startbild-container">
+          <img
+            class="startbild"
+            src="Reprofotografien_Kopie/Ringe-43 Kopie_v2 Kopie.webp"
+            alt="Schwarzweissaufnahme mehrerer Ringe"
+            width="1864"
+            height="2710"
+          >
+        </div>
+        <div class="titelgruppe">
+          <h1>About Me</h1>
+        </div>
+      </section>
+      <section class="projektfolie swiper-slide">
+        <img
+          class="projektbild"
+          src="Reprofotografien_Kopie/endprodukt-v1-about.jpg"
+          alt="Porträt von Désirée Schwer auf einem Stuhl vor hellem Hintergrund"
+          width="1350"
+          height="1964"
+          loading="lazy"
+        >
+      </section>
+      <section class="projektfolie textfolie swiper-slide">
+        <p class="projektbeschreibung">
+          Ein Buch, das von einer Welt zwischen Realität und Fantasie erzählt. Ein Ort, an dem die Zeit still zu stehen scheint und alles wie ein seltsamer Traum wirkt. Das Layout erinnert an ein Märchenbuch und soll eine fast magische Atmosphäre schaffen. Mit seinem ornamentalen Buchcover und der Gestaltung, die durch die verschiedenen Läden der Passage Choiseul in Paris führt, scheint es aus einer anderen Zeit zu stammen.
+        </p>
+      </section>
+    </div>
   </main>
+  <script src="vendor/gsap-3.15.0/gsap.min.js" defer></script>
+  <script src="vendor/swiper-11.2.10/swiper-bundle.min.js" defer></script>
   <script src="Parisprojekt.js" defer></script>
 </body>
 </html>

@@ -56,27 +56,6 @@ body {
   overflow: hidden;
 }
 
-/* Diese Galerie scrollt nativ im Browser und braucht keine zusätzliche Bibliothek. */
-.licht-farbe-form {
-  overflow-x: auto;
-  overflow-y: hidden;
-  scroll-snap-type: x mandatory;
-}
-
-.licht-farbe-form .swiper-wrapper {
-  display: flex;
-  width: max-content;
-  height: 100%;
-}
-
-.licht-farbe-form .swiper-slide {
-  scroll-snap-align: start;
-}
-
-.licht-farbe-form .projektfolie-start.titel-folie .titelgruppe {
-  opacity: 1;
-}
-
 #galerie .swiper-wrapper {
   align-items: stretch;
 }
