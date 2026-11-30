@@ -56,9 +56,9 @@ body {
   visibility: hidden;
   color: white;
   /* Skaliert mit dem Bild, damit die Beschriftungen ihre Proportionen behalten. */
-  font-size: 1.33cqw;
+  font-size: 1cqw;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.10em;
   white-space: nowrap;
   text-transform: none;
   writing-mode: vertical-rl;
@@ -81,23 +81,23 @@ body.no-scroll-animation .wort {
 }
 
 /* Die Positionen orientieren sich am Screenshot und bleiben am Bild verankert. */
-.wort-skizzenbuch { left: 10%; top: 27%; }
-.wort-paris-links { left: 21%; top: 25%; }
-.wort-paris-mitte { left: 30.5%; top: 3%; }
+.wort-skizzenbuch { left: 10%; top: 33%; }
+.wort-paris-links { left: 21%; top: 29%; }
+.wort-paris-mitte { left: 30.5%; top: 7%; }
 .wort-paris-links span:first-child,
 .wort-paris-mitte span:first-child {
   position: relative;
   top: -15%;
 }
-.wort-prepress-mitte { left: 50%; top: -9%; }
-.wort-london-mitte { left: 57.7%; top: -7.5%; }
+.wort-prepress-mitte { left: 50%; top: -6%; }
+.wort-london-mitte { left: 57.7%; top: -3.5%; }
 .wort-london-mitte span:nth-of-type(2) {
   position: relative;
   top: 8%;
 }
-.wort-london-rechts { left: 74.8%; top: 5%; }
-.wort-prepress-rechts { right: 13%; top: 26%; }
-.wort-licht-farbe-form { right: 5%; top: 48.5%; }
+.wort-london-rechts { left: 74.8%; top: 11%; }
+.wort-prepress-rechts { right: 13%; top: 30%; }
+.wort-licht-farbe-form { right: 5.5%; top: 53%; }
 
 @media (max-width: 600px) {
   .navigation {
@@ -138,7 +138,7 @@ body.no-scroll-animation .wort {
 
   /* Schriftgrösse hängt weiter an der Bildbreite (cqw), ergibt hier etwa 15px. */
   .wort {
-    font-size: 1.1cqw;
+    font-size: 1.5cqw;
   }
 
   /* Positionen in % des Bildes, Reihenfolge wie auf dem Laptop.
