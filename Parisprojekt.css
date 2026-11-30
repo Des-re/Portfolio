@@ -387,15 +387,14 @@ body {
      Problem: rotate() dreht nur das Bild, nicht seinen Platz im Layout.
      Darum bekommt der Container selbst das liegende Format:
      Breite : Höhe = Bildhöhe : sichtbare Bildbreite.
-     Die Bildmasse setzt Parisprojekt.js aus width/height im HTML.
-     0.909 = sichtbarer Teil, weil clip-path rechts 9.1 % abschneidet. */
+     Die Bildmasse setzt Parisprojekt.js aus width/height im HTML. */
   .startbild-container {
     position: relative;
     width: 100%;
     overflow: hidden;
     /* Damit das Bild «cqw» nutzen kann: 100cqw = Breite dieses Containers. */
     container-type: inline-size;
-    aspect-ratio: var(--startbild-hoehe, 4) / calc(var(--startbild-breite, 3) * 0.909);
+    aspect-ratio: var(--startbild-hoehe, 4) / var(--startbild-breite, 3);
   }
 
   #galerie .titel-folie .startbild {
@@ -411,6 +410,9 @@ body {
     /* Um die linke obere Ecke drehen und zurück in den Container schieben. */
     transform-origin: top left;
     transform: rotate(90deg) translateY(-100%);
+    /* Den Zuschnitt der Desktop-Ansicht (rechts 9.1 %) hier ausschalten,
+       sonst wird nach dem Drehen der untere Bildrand abgeschnitten. */
+    clip-path: none;
   }
 
   /* Titel ohne Animation: fest unter dem Bild und gut sichtbar. */
