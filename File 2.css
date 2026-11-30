@@ -6,7 +6,7 @@ body {
 }
 
 .navigation {
-  position: absolute;
+  position: fixed;
   top: 4vh;
   right: 2.5vw;
   display: flex;

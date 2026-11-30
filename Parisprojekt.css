@@ -81,6 +81,11 @@ body {
   margin-left: var(--galerie-abstand-bilder);
 }
 
+/* JavaScript setzt diesen Abstand so, dass er dem sichtbaren Startabstand entspricht. */
+.parisprojekt .swiper-slide.projektfolie--nach-titel {
+  margin-left: var(--galerie-abstand-titel-endprodukt, var(--galerie-abstand-bilder));
+}
+
 /* Das erste Bild bekommt einen eigenen Versatz; danach gilt der normale Abstand. */
 .parisprojekt .projektfolie-start + .swiper-slide {
   margin-left: var(--galerie-abstand-erstes-bild);
@@ -128,15 +133,17 @@ body {
 
 #galerie .projektfolie.abschlussfolie.titel-folie h1 {
   left: calc(var(--titelbild-breite) + 2vw);
-  max-width: calc(100vw - var(--titelbild-breite) - 4vw);
   text-align: left;
-  white-space: normal;
+  /* Eine Zeile: Ist der Titel zu breit, wird er kleiner statt umzubrechen. */
+  white-space: nowrap;
   transform: translateY(-50%);
 }
 
 #galerie .abschlussfolie.titel-folie h1 {
   color: var(--color-text-site);
-  font-size: var(--font-size-title);
+  /* JavaScript setzt --titel-skalierung kleiner als 1, wenn der Titel nicht in den Zwischenraum passt.
+     max() nimmt den grösseren Wert: So wird der Titel nie kleiner als der Fliesstext und bleibt lesbar. */
+  font-size: max(var(--font-size-body), calc(var(--font-size-title) * var(--titel-skalierung, 1)));
   font-weight: 400;
   line-height: normal;
   letter-spacing: var(--letter-spacing-title);
