@@ -113,3 +113,43 @@ body.no-scroll-animation .wort {
     width: 100%;
   }
 }
+
+/* ===========================================================
+   Handy (unter 40rem / 640px): Bild angeschnitten
+   -----------------------------------------------------------
+   Gleiches Prinzip wie auf dem Laptop, aber das Bild ist
+   2.5-mal so breit wie der Bildschirm und wird links und rechts
+   angeschnitten. So bleiben die Namen gross genug zum Lesen und
+   Antippen. Die Positionen stammen aus dem Handy-Entwurf.
+   Ausnahme von «mobile first»: Die Startseite ist von Desktop
+   her aufgebaut, darum überschreibt dieser Block die Werte oben.
+   =========================================================== */
+@media (max-width: 39.999rem) {
+  /* Das Bild ist breiter als der Bildschirm: seitlich abschneiden,
+     damit man nicht nach links oder rechts scrollen kann. */
+  body {
+    overflow-x: hidden;
+  }
+
+  /* Bleibt mittig (left: 50% und translateX von oben), nur grösser. */
+  .image {
+    width: 200vw;
+  }
+
+  /* Schriftgrösse hängt weiter an der Bildbreite (cqw), ergibt hier etwa 15px. */
+  .wort {
+    font-size: 1.1cqw;
+  }
+
+  /* Positionen in % des Bildes, Reihenfolge wie auf dem Laptop.
+     bottom statt top: Jeder Name beginnt an derselben Stelle über
+     der Buchkante, egal wie lang er ist. */
+  .wort-skizzenbuch       { left: 27%; top: auto; bottom: 65%; }
+  .wort-paris-links       { left: 32%; top: auto; bottom: 80%; }
+  .wort-paris-mitte       { left: 39%; top: auto; bottom: 97%; }
+  .wort-prepress-mitte    { left: 47.4%; top: auto; bottom: 96%; }
+  .wort-london-mitte      { left: 58%; top: auto; bottom: 89%; }
+  .wort-london-rechts     { left: 52%; top: auto; bottom: 91%; }
+  .wort-prepress-rechts   { left: 65.2%; right: auto; top: auto; bottom: 91.9%; }
+  .wort-licht-farbe-form  { left: 70.5%; right: auto; top: auto; bottom: 79%; }
+}
