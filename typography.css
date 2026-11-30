@@ -10,7 +10,9 @@
   --font-family-site: "Krona One";
   --color-text-site: #fff;
   --font-size-title: 28pt;
-  --letter-spacing-title: -1pt;
+  /* In em: Die Laufweite wächst und schrumpft mit der Schriftgrösse mit,
+     auch in der Handy-Ansicht. 0.036em entspricht 1pt bei 28pt Schriftgrösse. */
+  --letter-spacing-title: 0.036em;
   --font-size-subtitle: 10pt;
   --letter-spacing-subtitle: 0pt;
   --font-size-navigation: 15pt;
@@ -24,7 +26,6 @@
 @media (max-width: 600px) {
   :root {
     --font-size-title: 21.6pt;
-    --letter-spacing-title: -2.85pt;
     --font-size-subtitle: 11pt;
     --font-size-navigation: 11pt;
     --font-size-body: 12pt;

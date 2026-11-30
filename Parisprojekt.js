@@ -74,10 +74,15 @@ if (gallery && window.Swiper) {
   // Ist genug Platz, bleibt die Schriftgrösse aus dem CSS (Faktor 1).
   function fitEndTitle() {
     const nextImage = gallery.querySelector(".projektfolie--nach-titel .projektbild");
-    if (!endTitle || !endImage || !nextImage) return;
+    const endSlide = endImage?.closest(".swiper-slide");
+    if (!endTitle || !endImage || !endSlide) return;
 
     // Zwischenraum = linker Rand des nächsten Bildes minus rechter Rand des Bildes davor.
-    const gapWidth = nextImage.getBoundingClientRect().left - endImage.getBoundingClientRect().right;
+    // Gibt es kein Bild danach, zählt der freie Platz bis zum Rand der Titel-Folie.
+    const rightEdge = nextImage
+      ? nextImage.getBoundingClientRect().left
+      : endSlide.getBoundingClientRect().right;
+    const gapWidth = rightEdge - endImage.getBoundingClientRect().right;
     // Nur 80 % des Zwischenraums nutzen, damit links und rechts Luft bleibt.
     const availableWidth = gapWidth * 0.8;
 
@@ -127,72 +132,110 @@ if (gallery && window.Swiper) {
     const imageCenter = imageLeft + endImage.offsetWidth / 2;
     const nextSlide = gallery.querySelector(".projektfolie--nach-titel");
     const nextImage = nextSlide?.querySelector(".projektbild");
-    const nextImageLeft = nextImage
-      ? nextSlide.offsetLeft + swiper.translate + nextImage.offsetLeft
-      : imageRight;
-    // Ziel: genau in der Mitte zwischen dem Bild vor und dem Bild nach dem Titel.
-    const targetCenter = (imageRight + nextImageLeft) / 2;
+    const slideRight = slideLeft + endSlide.offsetWidth;
     // offsetLeft ignoriert die Verschiebung durch die Animation, darum misst es die Grundposition.
     const titleCenter = slideLeft + endTitle.offsetLeft + endTitle.offsetWidth / 2;
 
+    let targetCenter;
+    let totalDistance;
+    if (nextImage) {
+      // Fall 1: Nach dem Titel kommen Bilder (z. B. Parisprojekt).
+      // Ziel: genau in der Mitte zwischen dem Bild vor und dem Bild nach dem Titel.
+      const nextImageLeft = nextSlide.offsetLeft + swiper.translate + nextImage.offsetLeft;
+      targetCenter = (imageRight + nextImageLeft) / 2;
+      // Ankommen, wenn der Zielpunkt in der Mitte der Galerie steht.
+      totalDistance = swiper.width / 2 + (targetCenter - imageCenter);
+    } else {
+      // Fall 2: Der Titel ist die letzte Folie (noch keine Entwurfsbilder).
+      // Ziel: Mitte des freien Platzes rechts vom Bild.
+      targetCenter = (imageRight + slideRight) / 2;
+      // Ankommen, wenn die Galerie am Ende ist (rechter Folienrand = rechter Rand der Galerie).
+      totalDistance = slideRight - imageCenter;
+    }
+
     // Scrollweg: Start, wenn die Bildmitte am rechten Rand der Galerie ist.
-    // Ende, wenn der Zielpunkt in der Mitte steht. swiper.width ist die aktuelle
-    // Breite der Galerie, darum passt sich der Weg jeder Fenstergrösse an.
+    // swiper.width ist die aktuelle Breite der Galerie, darum passt sich der Weg
+    // jeder Fenstergrösse an.
     const scrolled = swiper.width - imageCenter;
-    const totalDistance = swiper.width / 2 + (targetCenter - imageCenter);
     const endProgress = totalDistance > 0 ? Math.min(1, Math.max(0, scrolled / totalDistance)) : 1;
 
     // Der Titel startet hinter der Bildmitte und wandert bis zum Zielpunkt.
     revealTitle(endTitle, endProgress, imageCenter - titleCenter, targetCenter - titleCenter);
   }
 
-  const swiper = new Swiper(gallery, {
-    slidesPerView: "auto",
-    freeMode: { enabled: true, sticky: false },
-    grabCursor: true,
-    touchStartPreventDefault: false,
-    mousewheel: {
-      enabled: true,
-      forceToAxis: false,
-      releaseOnEdges: true,
-      sensitivity: 1
-    },
-    keyboard: { enabled: true, onlyInViewport: true },
-    on: {
-      init(swiper) {
-        setEndGap(swiper);
-        fitEndTitle();
-        createStartTitleAnimation();
-        updateTitle(swiper);
-      },
-      setTranslate(swiper) {
-        updateTitle(swiper);
-      },
-      resize(swiper) {
-        setEndGap(swiper);
-        fitEndTitle();
-        createStartTitleAnimation();
-        updateTitle(swiper);
-      }
-    }
-  });
-
-  // Falls das Bild beim Start noch lädt, wird die Strecke danach neu berechnet.
-  if (startImage && !startImage.complete) {
-    startImage.addEventListener("load", () => {
-      setEndGap(swiper);
-      fitEndTitle();
-      createStartTitleAnimation();
-      updateTitle(swiper);
-    }, { once: true });
-  }
-
-  // Nach dem Laden der Schrift stimmt auch die gemessene Titelbreite.
-  document.fonts.ready.then(() => {
+  // Rechnet Abstand, Titelgrösse und Animationen neu (nur bei horizontaler Galerie).
+  function refreshGallery(swiper) {
+    if (!swiper) return;
     setEndGap(swiper);
     fitEndTitle();
     createStartTitleAnimation();
     updateTitle(swiper);
+  }
+
+  // Die horizontale Galerie gibt es nur ab 64rem Fensterbreite.
+  // Darunter stehen die Folien untereinander (siehe Parisprojekt.css, letzter Abschnitt).
+  // matchMedia prüft dieselbe Bedingung wie eine Media Query im CSS.
+  const galleryQuery = window.matchMedia("(min-width: 64rem)");
+  let swiper = null;
+
+  function startGallery() {
+    if (swiper) return;
+    swiper = new Swiper(gallery, {
+      slidesPerView: "auto",                      // Jede Folie ist so breit wie ihr Inhalt
+      freeMode: { enabled: true, sticky: false }, // Frei scrollen, ohne an Folien einzurasten
+      grabCursor: true,                           // Hand-Symbol zeigt: man kann ziehen
+      touchStartPreventDefault: false,            // Normale Touch-Gesten nicht blockieren
+      mousewheel: {
+        enabled: true,                            // Mausrad scrollt die Galerie seitwärts
+        forceToAxis: false,                       // Auch senkrechtes Mausrad bewegt sie
+        releaseOnEdges: true,                     // Am Anfang/Ende gibt die Galerie das Scrollen frei
+        sensitivity: 1                            // Normale Scroll-Geschwindigkeit
+      },
+      keyboard: { enabled: true, onlyInViewport: true }, // Pfeiltasten, wenn die Galerie sichtbar ist
+      on: {
+        init: refreshGallery,
+        setTranslate: updateTitle,
+        resize: refreshGallery
+      }
+    });
+  }
+
+  function stopGallery() {
+    if (!swiper) return;
+    // destroy(true, true): Swiper entfernt seine Klassen und Inline-Werte wieder.
+    swiper.destroy(true, true);
+    swiper = null;
+
+    // Die Werte der Animationen aufräumen, sonst wären die Titel verschoben oder unsichtbar.
+    startTitleAnimation?.kill();
+    startTitleAnimation = null;
+    if (titleGroup && window.gsap) window.gsap.set(titleGroup, { clearProps: "transform,opacity" });
+    gallery.style.removeProperty("--galerie-abstand-titel-endprodukt");
+    ["--titel-transparenz", "--titel-versatz", "--titelbild-breite", "--titel-skalierung"]
+      .forEach((name) => endTitle?.style.removeProperty(name));
+  }
+
+  // Das gedrehte Startbild (unter 64rem) braucht das Seitenverhältnis des Bildes.
+  // CSS kann width/height aus dem HTML nicht lesen, darum gibt JavaScript sie weiter.
+  if (startImage && startImageContainer) {
+    startImageContainer.style.setProperty("--startbild-breite", startImage.getAttribute("width"));
+    startImageContainer.style.setProperty("--startbild-hoehe", startImage.getAttribute("height"));
+  }
+
+  // Beim Laden die passende Ansicht wählen …
+  if (galleryQuery.matches) startGallery();
+  // … und umschalten, sobald das Fenster über oder unter 64rem wechselt.
+  galleryQuery.addEventListener("change", (event) => {
+    if (event.matches) startGallery();
+    else stopGallery();
   });
+
+  // Falls das Bild beim Start noch lädt, wird die Strecke danach neu berechnet.
+  if (startImage && !startImage.complete) {
+    startImage.addEventListener("load", () => refreshGallery(swiper), { once: true });
+  }
+
+  // Nach dem Laden der Schrift stimmt auch die gemessene Titelbreite.
+  document.fonts.ready.then(() => refreshGallery(swiper));
 }
 

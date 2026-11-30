@@ -6,6 +6,8 @@
   --galerie-abstand-bilder: 5%;
   --galerie-abstand-erstes-bild: 0;
   --galerie-farbe-platzhalter: #666;
+  /* Abstand zwischen den Folien, wenn sie untereinander stehen (unter 64rem). */
+  --galerie-abstand-untereinander: 3rem;
 }
 
 html,
@@ -302,4 +304,140 @@ body {
   }
 
   #galerie .textfolie .projektbeschreibung { width: 80vw; }
+}
+
+/* ===========================================================
+   Schmale Fenster (unter 64rem / 1024px): Folien untereinander
+   -----------------------------------------------------------
+   Die horizontale Galerie braucht ein breites Fenster. Darunter
+   schaltet Parisprojekt.js Swiper aus, und dieser Abschnitt stellt
+   alle Folien untereinander. Man scrollt dann normal nach unten.
+   Ausnahme von «mobile first»: Diese Datei ist von Desktop her
+   aufgebaut, darum überschreibt dieser Block die Werte darüber.
+   =========================================================== */
+@media (max-width: 63.999rem) {
+  /* Die Seite darf wieder nach unten scrollen.
+     clip statt hidden: Beides schneidet seitlich ab, aber hidden macht body zu einem
+     eigenen Scrollbereich, und dann bleibt die sticky-Navigation nicht oben stehen. */
+  html,
+  body {
+    height: auto;
+    overflow-x: clip;
+    overflow-y: visible;
+  }
+
+  /* Zwei Klassen (.parisprojekt.swiper), damit diese Regel stärker ist als
+     swiper-bundle.min.css, das nach dieser Datei geladen wird und padding: 0 setzt. */
+  .parisprojekt.swiper {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    padding-top: 0;
+  }
+
+  /* Navigation als schwarzer Balken über die ganze Breite.
+     sticky statt fixed: Der Balken nimmt seinen eigenen Platz ein, darum
+     beginnt das erste Bild darunter. Beim Scrollen bleibt er trotzdem oben. */
+  .navigation {
+    position: sticky;
+    top: 0;
+    right: auto;
+    left: auto;
+    justify-content: flex-end;
+    width: 100%;
+    padding: 1rem var(--galerie-abstand-bilder);
+    background: #000;
+  }
+
+  /* Flexbox in Spalten statt Zeilen: Die Folien stehen untereinander. */
+  #galerie .swiper-wrapper {
+    flex-direction: column;
+    height: auto;
+  }
+
+  /* Jede Folie: volle Breite, Höhe nach Inhalt, Abstand nach unten. */
+  #galerie .projektfolie,
+  #galerie .projektfolie:not(.projektfolie-start):not(.abschlussfolie),
+  #galerie .projektfolie-start,
+  #galerie .titel-folie,
+  #galerie .abschlussfolie,
+  #galerie .textfolie {
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    height: auto;
+    margin: 0 0 var(--galerie-abstand-untereinander);
+    padding: 0 var(--galerie-abstand-bilder);
+  }
+
+  /* Die Startfolie ohne seitlichen Rand: Das erste Bild füllt die ganze Fensterbreite. */
+  #galerie .projektfolie-start.titel-folie {
+    padding-inline: 0;
+  }
+
+  /* Bilder: so breit wie die Folie, Höhe folgt dem Seitenverhältnis. */
+  #galerie .projektbild,
+  #galerie .projektbild_1 {
+    width: 100%;
+    height: auto;
+    max-height: none;
+  }
+
+  /* Startbild um 90° im Uhrzeigersinn gedreht.
+     Problem: rotate() dreht nur das Bild, nicht seinen Platz im Layout.
+     Darum bekommt der Container selbst das liegende Format:
+     Breite : Höhe = Bildhöhe : sichtbare Bildbreite.
+     Die Bildmasse setzt Parisprojekt.js aus width/height im HTML.
+     0.909 = sichtbarer Teil, weil clip-path rechts 9.1 % abschneidet. */
+  .startbild-container {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    /* Damit das Bild «cqw» nutzen kann: 100cqw = Breite dieses Containers. */
+    container-type: inline-size;
+    aspect-ratio: var(--startbild-hoehe, 4) / calc(var(--startbild-breite, 3) * 0.909);
+  }
+
+  #galerie .titel-folie .startbild {
+    position: absolute;
+    top: 0;
+    left: 0;
+    /* Vor dem Drehen ist die Bildhöhe gleich der Containerbreite,
+       nach dem Drehen füllt das Bild so genau die Breite. */
+    width: auto;
+    height: 100cqw;
+    max-width: none;
+    max-height: none;
+    /* Um die linke obere Ecke drehen und zurück in den Container schieben. */
+    transform-origin: top left;
+    transform: rotate(90deg) translateY(-100%);
+  }
+
+  /* Titel ohne Animation: fest unter dem Bild und gut sichtbar. */
+  #galerie .projektfolie-start.titel-folie .titelgruppe,
+  #galerie .projektfolie.abschlussfolie.titel-folie h1 {
+    position: static;
+    max-width: 100%;
+    margin-top: var(--galerie-abstand-untereinander);
+    white-space: normal;
+    opacity: 1;
+    transform: none;
+    translate: none;
+  }
+
+  #galerie .projektfolie.abschlussfolie.titel-folie h1 {
+    text-align: center;
+  }
+
+  /* Die Startfolie hat keinen Seitenrand mehr, darum bekommt der Titel selbst einen. */
+  #galerie .projektfolie-start.titel-folie .titelgruppe {
+    padding-inline: var(--galerie-abstand-bilder);
+  }
+
+  /* Text: volle Breite, aber nicht zu lange Zeilen (besser lesbar). */
+  #galerie .textfolie .projektbeschreibung {
+    width: 100%;
+    max-width: 40rem;
+    text-align: center;
+  }
 }
