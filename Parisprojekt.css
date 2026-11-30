@@ -274,6 +274,19 @@ body {
   line-height: var(--line-height-body);
   letter-spacing: var(--letter-spacing-body);
   text-align: left;
+  /* Automatische Silbentrennung: Lange Wörter werden getrennt, dadurch
+     wird der Flattersatz ruhiger. Funktioniert nur, weil im <html>-Element
+     lang="de" steht – so weiss der Browser, nach welchen Regeln er trennt. */
+  hyphens: auto;
+  /* Höchstens 3 Trennungen direkt nacheinander, wie in der Satzregel.
+     Safari braucht dafür die Schreibweise mit -webkit-, die zweite Zeile
+     ist die offizielle Schreibweise für Browser, die sie später unterstützen. */
+  -webkit-hyphenate-limit-lines: 3;
+  hyphenate-limit-lines: 3;
+  /* Der Browser schaut sich den ganzen Absatz an und verteilt die Wörter so,
+     dass auf der letzten Zeile nicht ein einzelnes Wort allein steht
+     und die Zeilenlängen gleichmässiger werden. */
+  text-wrap: pretty;
 }
 
 @media (max-width: 600px) {
