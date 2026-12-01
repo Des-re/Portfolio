@@ -143,9 +143,10 @@ body {
 
 #galerie .abschlussfolie.titel-folie h1 {
   color: var(--color-text-site);
-  /* JavaScript setzt --titel-skalierung kleiner als 1, wenn der Titel nicht in den Zwischenraum passt.
-     max() nimmt den grösseren Wert: So wird der Titel nie kleiner als der Fliesstext und bleibt lesbar. */
-  font-size: max(var(--font-size-body), calc(var(--font-size-title) * var(--titel-skalierung, 1)));
+  /* Gleiche Grösse wie der Titel auf der Startfolie (.titelgruppe h1), auf allen Seiten.
+     Bewusst fest: Der Titel wird nicht mehr automatisch verkleinert.
+     (JavaScript berechnet --titel-skalierung zwar noch, der Wert wird hier aber nicht mehr genutzt.) */
+  font-size: calc(var(--font-size-title) * 0.8);
   font-weight: 400;
   line-height: normal;
   letter-spacing: var(--letter-spacing-title);
@@ -287,6 +288,18 @@ body {
      dass auf der letzten Zeile nicht ein einzelnes Wort allein steht
      und die Zeilenlängen gleichmässiger werden. */
   text-wrap: pretty;
+}
+
+/* Mehrere Absätze in einer Beschreibung (z. B. About-Seite):
+   Browser geben jedem p einen eigenen Standardabstand. Den setzen wir auf 0
+   und geben nur ab dem zweiten Absatz einen Abstand nach oben.
+   So entsteht oben und unten kein zusätzlicher Leerraum. */
+#galerie .projektbeschreibung p {
+  margin: 0;
+}
+
+#galerie .projektbeschreibung p + p {
+  margin-top: 1rem;
 }
 
 @media (max-width: 600px) {
