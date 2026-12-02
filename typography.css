@@ -13,11 +13,19 @@
   /* In em: Die Laufweite wächst und schrumpft mit der Schriftgrösse mit,
      auch in der Handy-Ansicht. 0.036em entspricht 1pt bei 28pt Schriftgrösse. */
   --letter-spacing-title: 0.036em;
-  --font-size-subtitle: 10pt;
-  --letter-spacing-subtitle: 0pt;
-  --font-size-navigation: 15pt;
+  --font-size-navigation: 13.5pt;
   --letter-spacing-navigation: 0pt;
-  --font-size-body: 12pt;
+  /* Untertitel und Fliesstext übernehmen die Werte der Navigation.
+     So muss man die Grösse nur an einer Stelle ändern, und alle drei
+     bleiben automatisch gleich – auch auf dem Handy. */
+  --font-size-subtitle: var(--font-size-navigation);
+  --letter-spacing-subtitle: var(--letter-spacing-navigation);
+  /* Fliesstext optisch gleich gross wie die Kapitälchen der Navigation:
+     Seine Kleinbuchstaben sollen gleich hoch sein wie die Kapitälchen.
+     Kapitälchen = Grossbuchstaben in 70 % Grösse. Bei Krona One sind
+     Kleinbuchstaben 75.5 % so hoch wie Grossbuchstaben (1180 / 1563).
+     0.7 / 0.755 ≈ 0.93 → ergibt bei 13.5pt etwa 12.5pt. */
+  --font-size-body: calc(var(--font-size-navigation) * 0.93);
   --line-height-body: 160%;
   --letter-spacing-body: 0.05em;
   --title-stack-gap: 4pt;
@@ -26,9 +34,6 @@
 @media (max-width: 600px) {
   :root {
     --font-size-title: 21.6pt;
-    --font-size-subtitle: 11pt;
-    --font-size-navigation: 11pt;
-    --font-size-body: 12pt;
   }
 }
 

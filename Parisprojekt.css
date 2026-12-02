@@ -235,12 +235,17 @@ body {
 #galerie .projekttitel-untertitel {
   margin: 0;
   color: #fff;
-  font-size: var(--font-size-subtitle);
+  /* Sieht aus wie die Kapitälchen der Navigation, aber mit gleich hohen Zahlen.
+     Der Browser baut Kapitälchen aus Grossbuchstaben in 70 % der Grösse –
+     Zahlen verkleinert er dabei nicht. Darum setzen wir hier alles in
+     Grossbuchstaben und verkleinern selbst auf 70 %: Buchstaben und Zahlen
+     sind so gleich hoch. */
+  font-size: calc(var(--font-size-subtitle) * 0.7);
   font-weight: 100;
   line-height: normal;
   letter-spacing: var(--letter-spacing-subtitle);
   text-align: center;
-  font-variant-caps: normal;
+  text-transform: uppercase;
 }
 
 #galerie .projektbild,
