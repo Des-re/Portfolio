@@ -46,6 +46,12 @@ body {
   text-decoration: none;
 }
 
+/* Hover: Links werden leicht transparent, damit man sieht, dass sie klickbar sind.
+   Gleicher Wert wie auf der Startseite (File 2.css). */
+.navigation a:hover {
+  opacity: 0.6;
+}
+
 .navigation a,
 .navigation span {
   white-space: nowrap;
