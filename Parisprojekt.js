@@ -36,7 +36,10 @@ if (gallery && window.Swiper) {
       x: movement,
       opacity: 1,
       duration: 1,
-      ease: "none"
+      // Ease-out: Am Anfang zügig, gegen Ende sanft abbremsen.
+      // So ist der Titel früh am Platz und kommt trotzdem ruhig an.
+      // Stärker abbremsen: "power3.out", schwächer: "power1.out".
+      ease: "power2.out"
     });
   }
 
@@ -104,15 +107,14 @@ if (gallery && window.Swiper) {
 
   function updateTitle(swiper) {
     if (startTitleAnimation && startImageContainer) {
-      // Nur die Strecke des Startbild-Containers steuert die Titelanimation.
-      
-      const containerWidth = startImageContainer.offsetWidth;
-      const scrolledDistance = Math.min(containerWidth, Math.max(0, -swiper.translate));
-      const progress = containerWidth  > 0 ? scrolledDistance / containerWidth: 0;
-
-      console.log("containerwidth", containerWidth);
-      console.log("scrolledDistance", scrolledDistance);
-      console.log("progress", progress);
+      // Die Scrollstrecke, über die der Titel hervorkommt: Breite des Startbilds
+      // mal startTitelTempo. Grössere Zahl = längere Strecke = langsamer,
+      // aber der Titel kommt später an seinen Platz (bei 1.5 schon fast aus dem Bild).
+      // Das sanfte Ankommen regelt die Kurve (ease) in createStartTitleAnimation.
+      const startTitelTempo = 1;
+      const strecke = startImageContainer.offsetWidth * startTitelTempo;
+      const scrolledDistance = Math.min(strecke, Math.max(0, -swiper.translate));
+      const progress = strecke > 0 ? scrolledDistance / strecke : 0;
       startTitleAnimation.progress(progress);
     }
 
