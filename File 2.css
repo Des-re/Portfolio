@@ -138,7 +138,7 @@ body.no-scroll-animation .wort {
 
   /* Schriftgrösse hängt weiter an der Bildbreite (cqw), ergibt hier etwa 15px. */
   .wort {
-    font-size: 1.5cqw;
+    font-size: 1.1cqw;
   }
 
   /* Positionen in % des Bildes, Reihenfolge wie auf dem Laptop.
