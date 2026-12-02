@@ -34,7 +34,9 @@ body {
   position: absolute;
   bottom: 0;
   left: 50%;
-  width: min(130%, 1500px);
+  /* Volle Fensterbreite: Das Bild füllt den Bildschirm auf jeder Grösse
+     von Rand zu Rand. Die Höhe ergibt sich aus dem Seitenverhältnis. */
+  width: 95%;
   aspect-ratio: 2755 / 1605;
   transform: translateX(-50%);
   container-type: inline-size;
@@ -78,6 +80,13 @@ body.words-visible .wort {
 
 body.no-scroll-animation .wort {
   opacity: 1;
+}
+
+/* Hover: Links werden leicht transparent, damit man sieht, dass sie klickbar sind.
+   Steht bewusst nach den Regeln oben, damit diese die Deckkraft nicht überschreiben. */
+.navigation a:hover,
+a.wort:hover {
+  opacity: 0.6;
 }
 
 /* Die Positionen orientieren sich am Screenshot und bleiben am Bild verankert. */
