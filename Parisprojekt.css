@@ -83,6 +83,13 @@ body {
   margin-left: var(--galerie-abstand-bilder);
 }
 
+/* Nach der letzten Folie derselbe Abstand wie zwischen den Bildern,
+   damit das letzte Bild nicht direkt am Fensterrand klebt.
+   Swiper rechnet diesen Rand mit ein, die Galerie scrollt also entsprechend weiter. */
+.parisprojekt .swiper-slide:last-child {
+  margin-right: var(--galerie-abstand-bilder);
+}
+
 /* JavaScript setzt diesen Abstand so, dass er dem sichtbaren Startabstand entspricht. */
 .parisprojekt .swiper-slide.projektfolie--nach-titel {
   margin-left: var(--galerie-abstand-titel-endprodukt, var(--galerie-abstand-bilder));
