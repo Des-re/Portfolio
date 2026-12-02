@@ -20,10 +20,10 @@
       <div class="startbild-container">
         <img
           class="startbild"
-          src="assets/bilder/parisprojekt/startbild.webp"
-          alt="Schwarzweisse Fotografie eines aufgefächerten Buches mit dem Schriftzug ‹Passage choisie›"
-          width="607"
-          height="1261"
+          src="assets/bilder/musik-und-raum/startbild.webp"
+          alt="Schwarzweisse Fotografie eines Gangs aus Sichtbeton in der Hochschule Luzern – Musik, in die Tiefe fluchtend"
+          width="1560"
+          height="2080"
         >
       </div>
 
@@ -34,25 +34,37 @@
     </section>
 
     <section class="projektfolie swiper-slide">
-      <img class="projektbild" src="assets/bilder/parisprojekt/01.jpg" alt="Parisprojekt Cover" width="2700" height="4000" loading="lazy">
+      <img class="projektbild" src="assets/bilder/musik-und-raum/plakat.jpg" alt="Plakat ‹Masterabschluss-Konzerte› der Hochschule Luzern: Treppenhaus aus Sichtbeton mit farbiger Typografie auf den Stufen" width="509" height="720" loading="lazy">
     </section>
     <section class="projektfolie textfolie swiper-slide">
       <p class="projektbeschreibung">
         Sobald man die Hochschule Musik in Luzern betritt, schweben Töne aller Art durch die Räume und verweben sich miteinander. Alles ist von Musik erfüllt. Die kantige, verwinkelte und geometrische Architektur diente als Inspiration für meine Animation. Dafür habe ich die verschiedenen Ebenen des Foyers und des Treppenhauses fotografiert, auseinandergeschnitten und neu zusammengesetzt. So sind neue räumliche Perspektiven entstanden. Die Typografie und grafischen Elemente greifen die Klänge auf und machen die Musik im Raum sichtbar.
       </p>
     </section>
-    <section class="projektfolie swiper-slide">
-      <img class="projektbild" src="assets/bilder/parisprojekt/02.jpg" alt="Parisprojekt Bild 3" width="5300" height="4000" loading="lazy">
-    </section>
-    <section class="projektfolie swiper-slide">
-      <img class="projektbild" src="assets/bilder/parisprojekt/03.jpg" alt="Parisprojekt Bild 4" width="5300" height="4000" loading="lazy">
-    </section>
-    <section class="projektfolie swiper-slide">
-      <img class="projektbild" src="assets/bilder/parisprojekt/04.jpg" alt="Parisprojekt Bild 5" width="5300" height="4000" loading="lazy">
-    </section>
+    <!-- Videos wie bewegte Bilder: Sie spielen von selbst (autoplay), ohne Ton (muted)
+         und in Schlaufe (loop). Ohne muted blockieren Browser das automatische Abspielen.
+         playsinline: Auf dem iPhone bleibt das Video in der Seite statt im Vollbild.
+         poster: Standbild, das angezeigt wird, bis das Video geladen ist.
+         Videos haben kein alt, darum beschreibt aria-label den Inhalt für Screenreader.
+         Die Klasse projektbild sorgt dafür, dass sie gleich gross dargestellt werden wie Bilder. -->
     <section class="projektfolie abschlussfolie titel-folie swiper-slide">
-      <img class="projektbild projektbild_1" src="assets/bilder/parisprojekt/05.jpg" alt="Parisprojekt Bild 6" width="1200" height="923" loading="lazy">
+      <video class="projektbild projektbild_1" src="assets/videos/musik-und-raum/finale.mp4" poster="assets/bilder/musik-und-raum/poster-finale.jpg" width="479" height="720" autoplay muted loop playsinline aria-label="Finale Animation ‹Musik und Raum›"></video>
       <h1>Entwurfsprozess</h1>
+    </section>
+    <section class="projektfolie projektfolie--nach-titel swiper-slide">
+      <video class="projektbild" src="assets/videos/musik-und-raum/komp-15.mp4" poster="assets/bilder/musik-und-raum/poster-komp-15.jpg" width="405" height="720" autoplay muted loop playsinline aria-label="Entwurf: Schriftzug ‹Master› hinter Wasser mit Blasen in Türkis"></video>
+    </section>
+    <section class="projektfolie swiper-slide">
+      <video class="projektbild" src="assets/videos/musik-und-raum/komp-4.mp4" poster="assets/bilder/musik-und-raum/poster-komp-4.jpg" width="405" height="720" autoplay muted loop playsinline aria-label="Entwurf: Animationsskizze 2"></video>
+    </section>
+    <section class="projektfolie swiper-slide">
+      <video class="projektbild" src="assets/videos/musik-und-raum/komp-24.mp4" poster="assets/bilder/musik-und-raum/poster-komp-24.jpg" width="479" height="720" autoplay muted loop playsinline aria-label="Entwurf: Animationsskizze 3"></video>
+    </section>
+    <section class="projektfolie swiper-slide">
+      <video class="projektbild" src="assets/videos/musik-und-raum/komp-35.mp4" poster="assets/bilder/musik-und-raum/poster-komp-35.jpg" width="479" height="720" autoplay muted loop playsinline aria-label="Entwurf: Animationsskizze 4"></video>
+    </section>
+    <section class="projektfolie swiper-slide">
+      <video class="projektbild" src="assets/videos/musik-und-raum/plakat-2.webm" poster="assets/bilder/musik-und-raum/poster-plakat-2.jpg" width="720" height="1080" autoplay muted loop playsinline aria-label="Entwurf: animiertes Plakat"></video>
     </section>
     </div>
   </main>

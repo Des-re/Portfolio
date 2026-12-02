@@ -11,8 +11,9 @@ if (gallery && window.Swiper) {
 
   function createStartTitleAnimation() {
     if (!startImageContainer || !startImage || !titleGroup || !window.gsap || !startImage.naturalWidth) return;
-    const secondImageSlide = Array.from(gallery.querySelectorAll(".swiper-slide"))
-      .find((slide) => slide !== startSlide && slide.querySelector(".projektbild, .platzhalterbild"));
+    // Die Folie direkt nach der Startfolie – egal ob Bild, Video oder Text.
+    // Der Titel landet in der Lücke zwischen Startbild und dieser Folie.
+    const secondImageSlide = startSlide.nextElementSibling;
     if (!secondImageSlide) return;
 
     startTitleAnimation?.kill();
@@ -51,8 +52,8 @@ if (gallery && window.Swiper) {
     const endSlide = endImage?.closest(".swiper-slide");
     const afterTitleSlide = gallery.querySelector(".projektfolie--nach-titel");
     if (!startImage || !startImage.naturalWidth || !endSlide || !afterTitleSlide) return;
-    const secondImageSlide = Array.from(gallery.querySelectorAll(".swiper-slide"))
-      .find((slide) => slide !== startSlide && slide.querySelector(".projektbild, .platzhalterbild"));
+    // Wie bei der Titelanimation: die Folie direkt nach der Startfolie.
+    const secondImageSlide = startSlide?.nextElementSibling;
     if (!secondImageSlide) return;
 
     // Gleiche Berechnung der sichtbaren Bildbreite wie bei der Titelanimation.
