@@ -101,6 +101,13 @@ body {
   margin-left: var(--galerie-abstand-titel-endprodukt, var(--galerie-abstand-bilder));
 }
 
+/* Variante (z. B. About): Beim Laden liegt das zweite Bild über dem Startbild.
+   0.02 = 2 % der Startbild-Breite, 0 = genau aneinander ohne Abstand. Parisprojekt.js liest den Wert,
+   der Titel schiebt das Bild danach wie gewohnt an seinen Platz. Nur Desktop. */
+.projektfolie--bild-ueberlagert {
+  --start-ueberlagerung: 0;
+}
+
 /* Das erste Bild bekommt einen eigenen Versatz; danach gilt der normale Abstand. */
 .parisprojekt .projektfolie-start + .swiper-slide {
   margin-left: var(--galerie-abstand-erstes-bild);

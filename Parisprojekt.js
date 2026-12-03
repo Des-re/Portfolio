@@ -64,10 +64,24 @@ if (gallery && window.Swiper) {
     // Folien schieben: Am Anfang stehen sie so weit links, dass das zweite Bild den
     // normalen Bildabstand hat. Mit dem Titel fahren sie an ihren eigentlichen Platz.
     if (geschobeneFolien.length) {
-      // Normaler Abstand = linker Rand der Folie nach dem zweiten Bild (--galerie-abstand-bilder).
-      const vergleichsFolie = secondImageSlide.nextElementSibling ?? secondImageSlide;
-      const normalerAbstand = parseFloat(getComputedStyle(vergleichsFolie).marginLeft) || 0;
-      const schiebeWeg = Math.max(0, secondImageLeft - imageRight - normalerAbstand);
+      // Normaler Abstand = linker Rand einer gewöhnlichen Folie (--galerie-abstand-bilder).
+      // Nicht die Folie nach dem zweiten Titel (projektfolie--nach-titel): Deren Rand
+      // verändert setEndGap, auf About ist es sogar die Folie direkt nach dem zweiten Bild.
+      // Wäre der Wert zu klein, würde das zweite Bild über das Startbild geschoben.
+      const vergleichsFolie = alleFolien.find((folie) =>
+        folie !== startSlide
+        && folie !== secondImageSlide
+        && !folie.classList.contains("projektfolie--nach-titel")
+      ) ?? secondImageSlide;
+      const normalerAbstand = Math.max(0, parseFloat(getComputedStyle(vergleichsFolie).marginLeft) || 0);
+      // Variante projektfolie--bild-ueberlagert: Statt mit Abstand beginnt das zweite Bild
+      // um einen Teil der Startbild-Breite im Startbild drin (Wert aus dem CSS, z. B. 0.2).
+      // Ist der Wert gesetzt (auch 0 = genau aneinander), gilt er statt des normalen Abstands.
+      const ueberlagerungWert = getComputedStyle(startSlide).getPropertyValue("--start-ueberlagerung").trim();
+      const startAbstand = ueberlagerungWert !== ""
+        ? -(parseFloat(ueberlagerungWert) || 0) * imageWidth
+        : normalerAbstand;
+      const schiebeWeg = Math.max(0, secondImageLeft - imageRight - startAbstand);
 
       startTitleAnimation.fromTo(
         geschobeneFolien,
@@ -214,8 +228,15 @@ if (gallery && window.Swiper) {
     // translate statt transform: transform nutzt schon die Animation des ersten Titels,
     // die beiden Verschiebungen zählen so zusammen, statt sich zu überschreiben.
     if (endeGeschobeneFolien.length && luecke > 0) {
-      const vergleichsFolie = nextSlide.nextElementSibling ?? nextSlide;
-      const normalerAbstand = parseFloat(getComputedStyle(vergleichsFolie).marginLeft) || 0;
+      // Normaler Abstand: an einer gewöhnlichen Folie gemessen (wie beim ersten Titel).
+      // Nicht die Folie nach dem Titel selbst, deren Rand verändert setEndGap.
+      // Wichtig, wenn nach dem Titel nur noch eine Folie kommt (z. B. About: nur Text).
+      const vergleichsFolie = alleFolien.find((folie) =>
+        folie !== startSlide
+        && folie !== startSlide?.nextElementSibling
+        && !folie.classList.contains("projektfolie--nach-titel")
+      ) ?? nextSlide;
+      const normalerAbstand = Math.max(0, parseFloat(getComputedStyle(vergleichsFolie).marginLeft) || 0);
       // Um so viel steht das Bild danach am Anfang näher beim Bild davor.
       const schiebeWeg = Math.max(0, luecke - normalerAbstand);
 

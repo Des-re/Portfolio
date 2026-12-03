@@ -37,7 +37,7 @@ body {
   /* Volle Fensterbreite: Das Bild füllt den Bildschirm auf jeder Grösse
      von Rand zu Rand. Die Höhe ergibt sich aus dem Seitenverhältnis. */
   width: 95%;
-  aspect-ratio: 2755 / 1605;
+  aspect-ratio: 2755 / 1444;
   transform: translateX(-50%);
   container-type: inline-size;
 }
@@ -90,23 +90,23 @@ a.wort:hover {
 }
 
 /* Die Positionen orientieren sich am Screenshot und bleiben am Bild verankert. */
-.wort-skizzenbuch { left: 10%; top: 37%; }
-.wort-paris-links { left: 20%; top: 35%; }
-.wort-paris-mitte { left: 30%; top: 15%; }
+.wort-skizzenbuch { left: 10%; top: 30%; }
+.wort-paris-links { left: 20%; top: 27.8%; }
+.wort-paris-mitte { left: 30%; top: 5.5%; }
 .wort-paris-links span:first-child,
 .wort-paris-mitte span:first-child {
   position: relative;
   top: -15%;
 }
-.wort-prepress-mitte { left: 48%; top:5%; }
-.wort-london-mitte { left: 55%; top: 7%; }
+.wort-prepress-mitte { left: 48%; top: -5.6%; }
+.wort-london-mitte { left: 55%; top: -3.4%; }
 .wort-london-mitte span:nth-of-type(2) {
   position: relative;
   top: 8%;
 }
-.wort-london-rechts { left: 71.5%; top: 17%; }
-.wort-prepress-rechts { right: 18%; top: 34%; }
-.wort-licht-farbe-form { right: 5.5%; top: 62%; }
+.wort-london-rechts { left: 71.5%; top: 7.7%; }
+.wort-prepress-rechts { right: 18%; top: 26.6%; }
+.wort-licht-farbe-form { right: 5.5%; top: 57.8%; }
 
 @media (max-width: 600px) {
   .navigation {
@@ -158,12 +158,12 @@ a.wort:hover {
   /* Positionen in % des Bildes, Reihenfolge wie auf dem Laptop.
      bottom statt top: Jeder Name beginnt an derselben Stelle über
      der Buchkante, egal wie lang er ist. */
-  .wort-skizzenbuch       { left: 27%; top: auto; bottom: 63%; }
-  .wort-paris-links       { left: 32%; top: auto; bottom: 78%; }
-  .wort-paris-mitte       { left: 39%; top: auto; bottom: 91%; }
-  .wort-prepress-mitte    { left: 47.4%; top: auto; bottom: 86%; }
-  .wort-london-mitte      { left: 58%; top: auto; bottom: 85%; }
-  .wort-london-rechts     { left: 52%; top: auto; bottom: 81%; }
-  .wort-prepress-rechts   { left: 65.2%; right: auto; top: auto; bottom: 79%; }
-  .wort-licht-farbe-form  { left: 70.5%; right: auto; top: auto; bottom: 65%; }
+  .wort-skizzenbuch       { left: 27%; top: auto; bottom: 70%; }
+  .wort-paris-links       { left: 32%; top: auto; bottom: 86.7%; }
+  .wort-paris-mitte       { left: 39%; top: auto; bottom: 101.1%; }
+  .wort-prepress-mitte    { left: 47.4%; top: auto; bottom: 95.6%; }
+  .wort-london-mitte      { left: 58%; top: auto; bottom: 94.5%; }
+  .wort-london-rechts     { left: 52%; top: auto; bottom: 90%; }
+  .wort-prepress-rechts   { left: 65.2%; right: auto; top: auto; bottom: 87.8%; }
+  .wort-licht-farbe-form  { left: 70.5%; right: auto; top: auto; bottom: 72.2%; }
 }
