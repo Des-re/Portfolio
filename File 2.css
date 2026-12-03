@@ -135,9 +135,14 @@ a.wort:hover {
    =========================================================== */
 @media (max-width: 39.999rem) {
   /* Das Bild ist breiter als der Bildschirm: seitlich abschneiden,
-     damit man nicht nach links oder rechts scrollen kann. */
+     damit man nicht nach links oder rechts wischen kann.
+     Auf html UND body: Safari auf dem iPhone ignoriert die Regel sonst beim Wischen.
+     hidden steht als Rückfallwert für ältere Browser, die clip nicht kennen.
+     clip schneidet hart ab: Anders als bei hidden lässt sich seitlich gar nicht scrollen. */
+  html,
   body {
     overflow-x: hidden;
+    overflow-x: clip;
   }
 
   /* Bleibt mittig (left: 50% und translateX von oben), nur grösser. */
