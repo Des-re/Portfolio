@@ -36,8 +36,14 @@
     <section class="projektfolie swiper-slide">
       <!-- Video statt Bild: autoplay startet es von selbst, muted schaltet den Ton aus
            (Browser spielen nur stumme Videos automatisch ab), loop wiederholt es endlos,
-           playsinline verhindert, dass es auf dem iPhone im Vollbild aufgeht. -->
-      <video class="projektbild" src="assets/videos/prepress/animation.mp4" width="4160" height="6240" autoplay muted loop playsinline aria-label="Prepress, Animation"></video>
+           playsinline verhindert, dass es auf dem iPhone im Vollbild aufgeht.
+           Zwei Quellen: Der Browser nimmt die erste, die er abspielen kann.
+           Die WebM (AV1) ist kleiner, ältere iPhones und Safari können AV1 aber nicht,
+           sie nehmen die MP4 (H.264). codecs sagt dem Browser vorher, was ihn erwartet. -->
+      <video class="projektbild" width="802" height="1080" autoplay muted loop playsinline aria-label="Prepress, Animation">
+        <source src="assets/videos/prepress/animation.webm" type='video/webm; codecs="av01.0.08M.08"'>
+        <source src="assets/videos/prepress/animation.mp4" type="video/mp4">
+      </video>
     </section>
     <section class="projektfolie swiper-slide">
       <img class="projektbild" src="assets/bilder/prepress/01.webp" alt="Prepress, Bild 3" width="2551" height="1819" loading="lazy">
