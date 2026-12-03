@@ -530,3 +530,19 @@ body {
     text-align: center;
   }
 }
+
+/* ===========================================================
+   Handy (unter 40rem / 640px): Beschreibungstext
+   -----------------------------------------------------------
+   Steht nach dem Block oben, damit er dessen Werte überschreibt.
+   =========================================================== */
+@media (max-width: 39.999rem) {
+  #galerie .textfolie .projektbeschreibung {
+    /* Linksbündig (Flattersatz rechts) statt zentriert. */
+    text-align: left;
+    /* 80 % des normalen Fliesstexts, ergibt etwa 10pt (gut 13px).
+       Kleiner wäre auf dem Handy schwer lesbar. Über die Variable gerechnet:
+       Ändert sich --font-size-body, passt sich das Handy automatisch an. */
+    font-size: calc(var(--font-size-body) * 0.8);
+  }
+}
