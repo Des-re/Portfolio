@@ -111,6 +111,16 @@ body {
   width: 100vw;
 }
 
+/* Textfolie direkt nach einem Titel (About-Seite): nur so breit wie der Text.
+   So beginnt der Text am Folienrand, und Parisprojekt.js kann den Abstand
+   und die Titelmitte genau wie bei «Entwurfsprozess» berechnen.
+   Nur ab 64rem: Darunter stehen die Folien untereinander und brauchen volle Breite. */
+@media (min-width: 64rem) {
+  #galerie .textfolie.projektfolie--nach-titel {
+    width: auto;
+  }
+}
+
 #galerie .projektfolie-start {
   width: calc(100vw - 100px);
   height: 100vh;

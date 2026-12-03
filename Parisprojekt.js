@@ -7,6 +7,9 @@ if (gallery && window.Swiper) {
   const titleGroup = startSlide?.querySelector(".titelgruppe");
   const endTitle = gallery.querySelector(".abschlussfolie h1");
   const endImage = gallery.querySelector(".abschlussfolie .projektbild");
+  // Das, woran sich der Titel rechts ausrichtet: auf den Projektseiten ein Bild,
+  // auf der About-Seite der Text. Darum stehen beide Klassen in der Liste.
+  const nachTitelInhalt = ".projektfolie--nach-titel .projektbild, .projektfolie--nach-titel .projektbeschreibung";
   let startTitleAnimation;
 
   function createStartTitleAnimation() {
@@ -77,7 +80,7 @@ if (gallery && window.Swiper) {
   // Verkleinert den Titel «Entwurfsprozess», falls er breiter ist als der Zwischenraum.
   // Ist genug Platz, bleibt die Schriftgrösse aus dem CSS (Faktor 1).
   function fitEndTitle() {
-    const nextImage = gallery.querySelector(".projektfolie--nach-titel .projektbild");
+    const nextImage = gallery.querySelector(nachTitelInhalt);
     const endSlide = endImage?.closest(".swiper-slide");
     if (!endTitle || !endImage || !endSlide) return;
 
@@ -134,7 +137,7 @@ if (gallery && window.Swiper) {
     const imageRight = imageLeft + endImage.offsetWidth;
     const imageCenter = imageLeft + endImage.offsetWidth / 2;
     const nextSlide = gallery.querySelector(".projektfolie--nach-titel");
-    const nextImage = nextSlide?.querySelector(".projektbild");
+    const nextImage = nextSlide ? gallery.querySelector(nachTitelInhalt) : null;
     const slideRight = slideLeft + endSlide.offsetWidth;
     // offsetLeft ignoriert die Verschiebung durch die Animation, darum misst es die Grundposition.
     const titleCenter = slideLeft + endTitle.offsetLeft + endTitle.offsetWidth / 2;
@@ -142,8 +145,8 @@ if (gallery && window.Swiper) {
     let targetCenter;
     let totalDistance;
     if (nextImage) {
-      // Fall 1: Nach dem Titel kommen Bilder (z. B. Parisprojekt).
-      // Ziel: genau in der Mitte zwischen dem Bild vor und dem Bild nach dem Titel.
+      // Fall 1: Nach dem Titel kommt ein Bild (z. B. Parisprojekt) oder ein Text (About).
+      // Ziel: genau in der Mitte zwischen dem Bild vor und dem Bild oder Text nach dem Titel.
       const nextImageLeft = nextSlide.offsetLeft + swiper.translate + nextImage.offsetLeft;
       targetCenter = (imageRight + nextImageLeft) / 2;
       // Ankommen, wenn der Zielpunkt in der Mitte der Galerie steht.
