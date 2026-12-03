@@ -556,3 +556,59 @@ body {
     font-size: calc(var(--font-size-body) * 0.8);
   }
 }
+
+/* ===========================================================
+   Handy (unter 40rem / 640px): Titel fahren beim Scrollen herein
+   -----------------------------------------------------------
+   Erster Titel (unter dem Startbild) kommt von links,
+   zweiter Titel (z. B. «Entwurfsprozess») kommt von rechts.
+   Die Animation hängt an der Scrollposition statt an der Zeit
+   (animation-timeline: view()): Je weiter der Titel ins Bild
+   gescrollt wird, desto weiter ist er hereingefahren.
+   Scrollt man zurück, fährt er wieder hinaus.
+   =========================================================== */
+@keyframes titel-von-links {
+  from { translate: -100vw 0; opacity: 0; }
+  to   { translate: 0 0;      opacity: 1; }
+}
+
+@keyframes titel-von-rechts {
+  from { translate: 100vw 0; opacity: 0; }
+  to   { translate: 0 0;     opacity: 1; }
+}
+
+/* prefers-reduced-motion: Wer in den Systemeinstellungen «Bewegung reduzieren»
+   eingeschaltet hat, sieht die Titel ohne Animation (Barrierefreiheit). */
+@media (max-width: 39.999rem) and (prefers-reduced-motion: no-preference) {
+  /* @supports: Nur Browser, die scrollgesteuerte Animationen kennen, bekommen sie.
+     Alle anderen zeigen die Titel einfach normal an, statt sie unsichtbar zu lassen. */
+  @supports (animation-timeline: view()) {
+    #galerie .projektfolie-start.titel-folie .titelgruppe,
+    #galerie .projektfolie.abschlussfolie.titel-folie h1 {
+      /* linear: gleichmässig mit dem Finger, both: vor dem Start unsichtbar,
+         nach dem Ende bleibt der Titel stehen. */
+      animation: titel-von-links linear both;
+      /* view(): Der Fortschritt richtet sich danach, wo der Titel im Bildschirm steht. */
+      animation-timeline: view();
+      /* Start: Titel taucht unten auf. Ende: Titel hat 40 % des Wegs
+         über den Bildschirm zurückgelegt, steht dann fest an seinem Platz. */
+      animation-range: entry 0% cover 40%;
+    }
+
+    /* Der erste Titel steht beim Laden schon im Bildschirm, view() würde ihn darum
+       halb hereingefahren zeigen. scroll(root) misst stattdessen, wie weit die ganze
+       Seite gescrollt ist: Bei 0 ist er ganz draussen, nach 15 % der Bildschirmhöhe
+       Scrollweg steht er an seinem Platz. Kurz gewählt, weil der Titel bei flachen
+       Startbildern (z. B. «Wie lange noch real») weit oben steht und sonst schon
+       aus dem Bildschirm gescrollt wäre, bevor er ankommt. */
+    #galerie .projektfolie-start.titel-folie .titelgruppe {
+      animation-timeline: scroll(root);
+      animation-range: 0 15vh;
+    }
+
+    /* Der zweite Titel nutzt dieselben Einstellungen, nur aus der anderen Richtung. */
+    #galerie .projektfolie.abschlussfolie.titel-folie h1 {
+      animation-name: titel-von-rechts;
+    }
+  }
+}
