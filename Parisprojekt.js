@@ -10,6 +10,18 @@ if (gallery && window.Swiper) {
   // Das, woran sich der Titel rechts ausrichtet: auf den Projektseiten ein Bild,
   // auf der About-Seite der Text. Darum stehen beide Klassen in der Liste.
   const nachTitelInhalt = ".projektfolie--nach-titel .projektbild, .projektfolie--nach-titel .projektbeschreibung";
+  // Hat die Startfolie die Klasse projektfolie--titel-schiebt, schiebt der Titel beim
+  // Hereinkommen alle folgenden Folien vor sich her. Ohne die Klasse bleibt die Liste leer.
+  const geschobeneFolien = startSlide?.classList.contains("projektfolie--titel-schiebt")
+    ? Array.from(gallery.querySelectorAll(".swiper-slide")).filter((folie) => folie !== startSlide)
+    : [];
+  // Dasselbe für den zweiten Titel (z. B. «Entwurfsprozess»): Hat seine Folie die Klasse,
+  // schiebt er alle Folien danach weg.
+  const endTitelFolie = endTitle?.closest(".swiper-slide");
+  const alleFolien = Array.from(gallery.querySelectorAll(".swiper-slide"));
+  const endeGeschobeneFolien = endTitelFolie?.classList.contains("projektfolie--titel-schiebt")
+    ? alleFolien.slice(alleFolien.indexOf(endTitelFolie) + 1)
+    : [];
   let startTitleAnimation;
 
   function createStartTitleAnimation() {
@@ -21,6 +33,9 @@ if (gallery && window.Swiper) {
 
     startTitleAnimation?.kill();
     window.gsap.set(titleGroup, { x: 0, opacity: 0 });
+    // Folien zuerst an ihren normalen Platz setzen, sonst misst die Rechnung unten
+    // eine verschobene Position (z. B. nach einer Änderung der Fenstergrösse).
+    if (geschobeneFolien.length) window.gsap.set(geschobeneFolien, { x: 0 });
 
     // Bei object-fit: contain ist die sichtbare Bildbreite höchstens so breit
     // wie die Bildbox und folgt sonst dem Seitenverhältnis der Originaldatei.
@@ -45,6 +60,27 @@ if (gallery && window.Swiper) {
       // Stärker abbremsen: "power3.out", schwächer: "power1.out".
       ease: "power2.out"
     });
+
+    // Folien schieben: Am Anfang stehen sie so weit links, dass das zweite Bild den
+    // normalen Bildabstand hat. Mit dem Titel fahren sie an ihren eigentlichen Platz.
+    if (geschobeneFolien.length) {
+      // Normaler Abstand = linker Rand der Folie nach dem zweiten Bild (--galerie-abstand-bilder).
+      const vergleichsFolie = secondImageSlide.nextElementSibling ?? secondImageSlide;
+      const normalerAbstand = parseFloat(getComputedStyle(vergleichsFolie).marginLeft) || 0;
+      const schiebeWeg = Math.max(0, secondImageLeft - imageRight - normalerAbstand);
+
+      startTitleAnimation.fromTo(
+        geschobeneFolien,
+        { x: -schiebeWeg },
+        {
+          x: 0,
+          duration: 1,
+          ease: "power2.out",      // Gleiche Kurve wie der Titel: Beide bewegen sich im Gleichtakt
+          immediateRender: true    // Startplatz sofort setzen, damit das Bild schon beim Laden nah am Startbild steht
+        },
+        0                          // 0 = gleichzeitig mit dem Titel starten
+      );
+    }
   }
 
   // Misst den sichtbaren Abstand zwischen erstem und zweitem Bild und setzt
@@ -144,10 +180,15 @@ if (gallery && window.Swiper) {
 
     let targetCenter;
     let totalDistance;
+    // Abstand zwischen dem Bild vor und dem Bild nach dem Titel, am Schluss (0 = kein Bild danach).
+    let luecke = 0;
+    let nextImageLeft = 0;
     if (nextImage) {
       // Fall 1: Nach dem Titel kommt ein Bild (z. B. Parisprojekt) oder ein Text (About).
       // Ziel: genau in der Mitte zwischen dem Bild vor und dem Bild oder Text nach dem Titel.
-      const nextImageLeft = nextSlide.offsetLeft + swiper.translate + nextImage.offsetLeft;
+      // offsetLeft misst ohne Verschiebungen, also die Position am Schluss.
+      nextImageLeft = nextSlide.offsetLeft + swiper.translate + nextImage.offsetLeft;
+      luecke = nextImageLeft - imageRight;
       targetCenter = (imageRight + nextImageLeft) / 2;
       // Ankommen, wenn der Zielpunkt in der Mitte der Galerie steht.
       totalDistance = swiper.width / 2 + (targetCenter - imageCenter);
@@ -165,15 +206,67 @@ if (gallery && window.Swiper) {
     const scrolled = swiper.width - imageCenter;
     const endProgress = totalDistance > 0 ? Math.min(1, Math.max(0, scrolled / totalDistance)) : 1;
 
-    // Der Titel startet hinter der Bildmitte und wandert bis zum Zielpunkt.
+    // Variante «auseinandergehen» (nur mit projektfolie--titel-schiebt):
+    // 1. Bild vor und Bild nach dem Titel kommen zusammen herein, im normalen Bildabstand.
+    // 2. Ist das Bild danach ganz im Bildschirm, gehen die beiden Bilder auseinander.
+    // 3. Der Titel steht immer genau in der Mitte der Lücke und wird dabei sichtbar.
+    // 4. Am Schluss steht der Titel in der Bildschirmmitte, die Bilder an ihrem Platz.
+    // translate statt transform: transform nutzt schon die Animation des ersten Titels,
+    // die beiden Verschiebungen zählen so zusammen, statt sich zu überschreiben.
+    if (endeGeschobeneFolien.length && luecke > 0) {
+      const vergleichsFolie = nextSlide.nextElementSibling ?? nextSlide;
+      const normalerAbstand = parseFloat(getComputedStyle(vergleichsFolie).marginLeft) || 0;
+      // Um so viel steht das Bild danach am Anfang näher beim Bild davor.
+      const schiebeWeg = Math.max(0, luecke - normalerAbstand);
+
+      // Startpunkt: Die Lücke zwischen den Bildern steht auf der Höhe des Links «About me»
+      // in der Navigation. Die Navigation ist fixiert, ihre Position ändert sich beim Scrollen nicht.
+      // Gibt es den Link nicht, gilt der rechte Galerierand.
+      const aboutLink = document.querySelector('.navigation a[href="About.html"]');
+      const startX = aboutLink
+        ? aboutLink.getBoundingClientRect().left + aboutLink.offsetWidth / 2 - gallery.getBoundingClientRect().left
+        : swiper.width;
+
+      // Alle Werte sind Bildschirmpositionen und werden beim Scrollen kleiner.
+      // bisStart: wie weit noch, bis die Lücke (am Anfangsplatz) bei startX steht.
+      // bisEnde: wie weit noch, bis die Mitte der Lücke (am Schluss) in der Galeriemitte steht.
+      const lueckeAmAnfang = imageRight + normalerAbstand / 2;
+      const bisStart = lueckeAmAnfang - startX;
+      const bisEnde = targetCenter - swiper.width / 2;
+      // Scrollstrecke fürs Auseinandergehen. Mindestens ein Viertel der Galeriebreite,
+      // damit die Bewegung auch in schmalen Fenstern nicht ruckartig wird.
+      const strecke = Math.max(bisEnde - bisStart, swiper.width / 4);
+      const fortschritt = Math.min(1, Math.max(0, -bisStart / strecke));
+
+      // Bild danach: von «nah» (fortschritt 0) bis an seinen Platz (fortschritt 1).
+      const versatz = -schiebeWeg * (1 - fortschritt);
+      endeGeschobeneFolien.forEach((folie) => folie.style.setProperty("translate", `${versatz}px 0`));
+
+      // Titel: in der Mitte zwischen Bild davor und der aktuellen Position des Bildes danach.
+      const lueckenMitte = (imageRight + nextImageLeft + versatz) / 2;
+      revealTitle(endTitle, fortschritt, lueckenMitte - titleCenter, lueckenMitte - titleCenter);
+      return;
+    }
+
+    // Ohne die Klasse (alle anderen Seiten): Der Titel startet hinter der Bildmitte
+    // und wandert bis zum Zielpunkt.
     revealTitle(endTitle, endProgress, imageCenter - titleCenter, targetCenter - titleCenter);
   }
 
   // Rechnet Abstand, Titelgrösse und Animationen neu (nur bei horizontaler Galerie).
   function refreshGallery(swiper) {
     if (!swiper) return;
+    // Verschiebung durch den zweiten Titel entfernen, damit die Messungen unten
+    // die normalen Positionen sehen. updateTitle setzt sie danach wieder.
+    endeGeschobeneFolien.forEach((folie) => folie.style.removeProperty("translate"));
+    // Dasselbe für die Verschiebung durch den ersten Titel.
+    if (geschobeneFolien.length && window.gsap) {
+      startTitleAnimation?.kill();
+      window.gsap.set(geschobeneFolien, { x: 0 });
+    }
     setEndGap(swiper);
     fitEndTitle();
+    // Erst nach den Messungen: Die Startanimation schiebt die Folien sofort an ihren Startplatz.
     createStartTitleAnimation();
     updateTitle(swiper);
   }
@@ -216,6 +309,9 @@ if (gallery && window.Swiper) {
     startTitleAnimation?.kill();
     startTitleAnimation = null;
     if (titleGroup && window.gsap) window.gsap.set(titleGroup, { clearProps: "transform,opacity" });
+    // Verschiebung der Folien entfernen, sonst stünden sie untereinander seitlich versetzt.
+    if (geschobeneFolien.length && window.gsap) window.gsap.set(geschobeneFolien, { clearProps: "transform" });
+    endeGeschobeneFolien.forEach((folie) => folie.style.removeProperty("translate"));
     gallery.style.removeProperty("--galerie-abstand-titel-endprodukt");
     ["--titel-transparenz", "--titel-versatz", "--titelbild-breite", "--titel-skalierung"]
       .forEach((name) => endTitle?.style.removeProperty(name));
