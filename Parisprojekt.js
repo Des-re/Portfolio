@@ -324,6 +324,22 @@ if (gallery && window.Swiper) {
     startImageContainer.style.setProperty("--startbild-hoehe", startImage.getAttribute("height"));
   }
 
+  // Handy: Titel, die die Bilder darunter wegschieben, brauchen ihre eigene Höhe als
+  // Wert --titel-platz (siehe @keyframes titel-platz-oeffnen im CSS). CSS kennt die Höhe
+  // eines Textes nicht, sie hängt von Länge, Umbruch und Schrift ab.
+  // ResizeObserver misst neu, sobald sich die Grösse ändert (Fenster drehen, Schrift geladen).
+  const schiebeTitel = gallery.querySelectorAll(
+    ".projektfolie-start.projektfolie--titel-schiebt .titelgruppe, .abschlussfolie.projektfolie--titel-schiebt h1"
+  );
+  const titelMesser = new ResizeObserver(() => {
+    schiebeTitel.forEach((titel) => {
+      // Höhe plus Abstand oben: So viel Platz nimmt der Titel unter dem Bild ein.
+      const platz = titel.offsetHeight + parseFloat(getComputedStyle(titel).marginTop);
+      titel.style.setProperty("--titel-platz", `${platz}px`);
+    });
+  });
+  schiebeTitel.forEach((titel) => titelMesser.observe(titel));
+
   // Beim Laden die passende Ansicht wählen …
   if (galleryQuery.matches) startGallery();
   // … und umschalten, sobald das Fenster über oder unter 64rem wechselt.

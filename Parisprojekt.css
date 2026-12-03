@@ -555,6 +555,15 @@ body {
        Ändert sich --font-size-body, passt sich das Handy automatisch an. */
     font-size: calc(var(--font-size-body) * 0.8);
   }
+
+  /* Titel mit doppeltem Abstand oben und unten, damit sie mehr Luft haben.
+     Über die Variable gerechnet, damit der Wert im Abstandssystem bleibt.
+     Unten kommt der Abstand der Folie (1×) dazu, darum hier nur 1× extra. */
+  #galerie .projektfolie-start.titel-folie .titelgruppe,
+  #galerie .projektfolie.abschlussfolie.titel-folie h1 {
+    margin-top: calc(var(--galerie-abstand-untereinander) * 2);
+    margin-bottom: var(--galerie-abstand-untereinander);
+  }
 }
 
 /* ===========================================================
@@ -575,6 +584,21 @@ body {
 @keyframes titel-von-rechts {
   from { translate: 100vw 0; opacity: 0; }
   to   { translate: 0 0;     opacity: 1; }
+}
+
+/* Titel schiebt die Bilder darunter weg (nur Folien mit projektfolie--titel-schiebt).
+   Am Anfang zieht ein negativer Abstand nach unten alles Folgende um die Höhe des Titels
+   hoch: Die Bilder stehen im normalen Abstand beieinander. Kein «to»: Am Ende gilt
+   wieder der normale Abstand. --titel-platz misst Parisprojekt.js (Titelhöhe + Abstand oben). */
+@keyframes titel-platz-oeffnen {
+  from {
+    margin-bottom: calc(-1 * var(--titel-platz, 0px));
+    /* Der Titel startet um denselben Betrag höher und sinkt mit der Lücke mit:
+       So steht er immer oberhalb des unteren Bildes statt darauf.
+       transform statt translate, weil translate schon für das seitliche Hereinfahren
+       gebraucht wird. Die beiden Verschiebungen zählen zusammen. */
+    transform: translateY(calc(-1 * var(--titel-platz, 0px)));
+  }
 }
 
 /* prefers-reduced-motion: Wer in den Systemeinstellungen «Bewegung reduzieren»
@@ -609,6 +633,17 @@ body {
     /* Der zweite Titel nutzt dieselben Einstellungen, nur aus der anderen Richtung. */
     #galerie .projektfolie.abschlussfolie.titel-folie h1 {
       animation-name: titel-von-rechts;
+    }
+
+    /* Zweite Animation dazu: Der Titel macht sich Platz. Beide laufen mit derselben
+       Scroll-Strecke (timeline und range oben gelten für beide Namen in der Liste),
+       darum wird das Bild darunter genau so schnell weggeschoben, wie der Titel hereinfährt. */
+    #galerie .projektfolie-start.projektfolie--titel-schiebt .titelgruppe {
+      animation-name: titel-von-links, titel-platz-oeffnen;
+    }
+
+    #galerie .projektfolie.abschlussfolie.projektfolie--titel-schiebt h1 {
+      animation-name: titel-von-rechts, titel-platz-oeffnen;
     }
   }
 }
