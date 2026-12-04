@@ -152,7 +152,7 @@ a.wort:hover {
 
   /* Schriftgrösse hängt weiter an der Bildbreite (cqw), ergibt hier etwa 15px. */
   .wort {
-    font-size: 1.1cqw;
+    font-size: 1.4cqw;
   }
 
   /* Positionen in % des Bildes, Reihenfolge wie auf dem Laptop.
