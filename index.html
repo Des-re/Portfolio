@@ -9,7 +9,10 @@
 </head>
 <body>
 <nav class="navigation" aria-label="Hauptnavigation">
-  <span>Projekte</span>
+  <!-- Link auf das Bild (id="projekte"): Der Browser scrollt nach unten,
+       dabei kommen die Projekttitel wie beim eigenen Scrollen hervor.
+       aria-current="page": Screenreader sagen an, dass man schon auf dieser Seite ist. -->
+  <a href="#projekte" aria-current="page">Projekte</a>
   <a href="About.html">About me</a>
   <a href="mailto:Desiree_Schwer@sluz.ch">Kontakt</a>
 </nav>

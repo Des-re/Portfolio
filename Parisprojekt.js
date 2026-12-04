@@ -172,8 +172,9 @@ if (gallery && window.Swiper) {
 
     // Sonderfall About: Nach dem Titel kommt ein Text und danach ein Bild.
     // Dann richtet sich die Lücke nach dem Abstand Text → Bild (wie auf den Projektseiten):
-    // Der Titel steht in der Mitte der Lücke und ist links und rechts gleich weit
-    // entfernt wie der Text vom Bild danach. Lücke = 2 × Abstand + Titelbreite.
+    // Der Titel steht in der Mitte der Lücke. Sein Abstand zum Text ist ein Anteil
+    // vom Abstand Text → Bild (--abstand-titel-text im CSS, 1 = gleich gross).
+    // Lücke = 2 × Abstand Titel → Text + Titelbreite.
     const text = afterTitleSlide.querySelector(".projektbeschreibung");
     const bildNachText = afterTitleSlide.nextElementSibling?.querySelector(".projektbild");
     if (text && bildNachText && endTitle) {
@@ -181,7 +182,9 @@ if (gallery && window.Swiper) {
       // Leerraum links vom Text innerhalb seiner Folie (der Text steht in der Mitte).
       const textEinzug = textRect.left - afterTitleSlide.getBoundingClientRect().left;
       const textZuBild = bildNachText.getBoundingClientRect().left - textRect.right;
-      const luecke = 2 * textZuBild + endTitle.offsetWidth;
+      const anteil = parseFloat(getComputedStyle(afterTitleSlide).getPropertyValue("--abstand-titel-text"));
+      const titelZuText = textZuBild * (Number.isNaN(anteil) ? 1 : anteil);
+      const luecke = 2 * titelZuText + endTitle.offsetWidth;
       // Den Teil der Lücke, den Titel-Folie und Einzug schon füllen, abziehen. Nie negativ.
       rand = Math.max(0, luecke - spaceInEndSlide - textEinzug);
     }
