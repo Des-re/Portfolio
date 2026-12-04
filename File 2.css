@@ -34,9 +34,14 @@ body {
   position: absolute;
   bottom: 0;
   left: 50%;
-  /* Volle Fensterbreite: Das Bild füllt den Bildschirm auf jeder Grösse
-     von Rand zu Rand. Die Höhe ergibt sich aus dem Seitenverhältnis. */
-  width: 95%;
+  /* Fast volle Fensterbreite. Die Höhe ergibt sich aus dem Seitenverhältnis.
+     min() nimmt den kleineren Wert: Bei breiten, niedrigen Fenstern
+     (z. B. Windows-Laptops mit 16:9) wäre das Bild sonst höher als das Fenster
+     und die Titel oben würden abgeschnitten. 175vh Breite ergibt etwa 92vh Höhe
+     (Seitenverhältnis 0.524). Der höchste Titel «Prepress» ragt 5.6 % über das Bild
+     und beginnt so etwa 3 % unter der Oberkante.
+     Grösserer Wert = Bild grösser, Titel näher am Rand. Über 180vh wird «Prepress» abgeschnitten. */
+  width: min(95%, 175vh);
   aspect-ratio: 2755 / 1444;
   transform: translateX(-50%);
   container-type: inline-size;
