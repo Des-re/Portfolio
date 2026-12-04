@@ -23,6 +23,47 @@ if (gallery && window.Swiper) {
     ? alleFolien.slice(alleFolien.indexOf(endTitelFolie) + 1)
     : [];
   let startTitleAnimation;
+  // Startabstände der Variante projektfolie--text-ausserhalb (in Pixeln):
+  // erster = Startbild → zweites Bild, zweiter = zweites Bild → nächste Folie.
+  // null = Variante nicht aktiv, dann gelten die normalen Startabstände.
+  let startAbstandErster = null;
+  let startAbstandZweiter = null;
+
+  // Variante projektfolie--text-ausserhalb (z. B. About):
+  // Verteilt den freien Platz rechts vom Startbild auf zwei Abstände: Startbild → zweites Bild
+  // und zweites Bild → nächste Folie. Zusammen sind sie so gross, dass die nächste Folie
+  // genau am rechten Rand der Galerie beginnt, also am Anfang noch nicht zu sehen ist.
+  // Das Verhältnis kommt aus dem CSS (--start-abstand-verhaeltnis, z. B. 0.5 = erster halb so gross).
+  // Das braucht JavaScript, weil die Bildbreiten von der Fenstergrösse abhängen.
+  function berechneStartAbstaende(swiper) {
+    startAbstandErster = null;
+    startAbstandZweiter = null;
+    if (!startSlide || !startImage?.naturalWidth) return;
+    const verhaeltnis = parseFloat(getComputedStyle(startSlide).getPropertyValue("--start-abstand-verhaeltnis"));
+    const zweiteFolie = startSlide.nextElementSibling;
+    // Nur sinnvoll, wenn direkt nach dem Startbild die Folie mit dem zweiten Titel kommt.
+    if (Number.isNaN(verhaeltnis) || !swiper || !endImage || zweiteFolie !== endImage.closest(".swiper-slide")) return;
+
+    // Sichtbare Breite des Startbilds, gleiche Rechnung wie in createStartTitleAnimation.
+    const imageWidth = Math.min(
+      startImage.clientWidth,
+      startImage.clientHeight * startImage.naturalWidth / startImage.naturalHeight
+    );
+    // Rechter Rand des Startbilds, gemessen vom linken Rand der Galerie.
+    // swiper.translate abziehen: So stimmt der Wert auch, wenn schon gescrollt wurde.
+    const startbildRechts = startImage.getBoundingClientRect().left + imageWidth
+      - gallery.getBoundingClientRect().left - swiper.translate;
+    // Breite des zweiten Bildes, ab dem linken Rand seiner Folie.
+    const zweitesBildBreite = endImage.offsetLeft + endImage.offsetWidth;
+    // Freier Platz rechts vom Startbild, aufgeteilt im Verhältnis erster : zweiter.
+    // Beispiel 0.5: erster = 1 Teil, zweiter = 2 Teile, also freier Platz ÷ 1.5 für den zweiten.
+    const freierPlatz = swiper.width - startbildRechts - zweitesBildBreite;
+    const zweiter = freierPlatz / (1 + verhaeltnis);
+    // Ist das Fenster zu schmal, gilt der normale Bildabstand als Untergrenze.
+    const normalerAbstand = parseFloat(getComputedStyle(zweiteFolie).marginLeft) || 0;
+    startAbstandZweiter = Math.max(normalerAbstand, zweiter);
+    startAbstandErster = startAbstandZweiter * verhaeltnis;
+  }
 
   function createStartTitleAnimation() {
     if (!startImageContainer || !startImage || !titleGroup || !window.gsap || !startImage.naturalWidth) return;
@@ -80,9 +121,12 @@ if (gallery && window.Swiper) {
       const ueberlagerungWert = getComputedStyle(startSlide).getPropertyValue("--start-ueberlagerung").trim();
       // Variante projektfolie--bild-naeher: um einen Teil der Startbild-Breite näher (z. B. 0.07).
       const naeher = parseFloat(getComputedStyle(startSlide).getPropertyValue("--start-naeher")) || 0;
-      const startAbstand = ueberlagerungWert !== ""
-        ? -(parseFloat(ueberlagerungWert) || 0) * imageWidth
-        : normalerAbstand - naeher * imageWidth;
+      // Variante projektfolie--text-ausserhalb hat Vorrang (Wert aus berechneStartAbstaende).
+      const startAbstand = startAbstandErster !== null
+        ? startAbstandErster
+        : ueberlagerungWert !== ""
+          ? -(parseFloat(ueberlagerungWert) || 0) * imageWidth
+          : normalerAbstand - naeher * imageWidth;
       const schiebeWeg = Math.max(0, secondImageLeft - imageRight - startAbstand);
 
       startTitleAnimation.fromTo(
@@ -124,7 +168,25 @@ if (gallery && window.Swiper) {
       - endImage.getBoundingClientRect().right;
 
     // Der Rand der nächsten Folie füllt nur noch die Differenz auf.
-    gallery.style.setProperty("--galerie-abstand-titel-endprodukt", `${startGap - spaceInEndSlide}px`);
+    let rand = startGap - spaceInEndSlide;
+
+    // Sonderfall About: Nach dem Titel kommt ein Text und danach ein Bild.
+    // Dann richtet sich die Lücke nach dem Abstand Text → Bild (wie auf den Projektseiten):
+    // Der Titel steht in der Mitte der Lücke und ist links und rechts gleich weit
+    // entfernt wie der Text vom Bild danach. Lücke = 2 × Abstand + Titelbreite.
+    const text = afterTitleSlide.querySelector(".projektbeschreibung");
+    const bildNachText = afterTitleSlide.nextElementSibling?.querySelector(".projektbild");
+    if (text && bildNachText && endTitle) {
+      const textRect = text.getBoundingClientRect();
+      // Leerraum links vom Text innerhalb seiner Folie (der Text steht in der Mitte).
+      const textEinzug = textRect.left - afterTitleSlide.getBoundingClientRect().left;
+      const textZuBild = bildNachText.getBoundingClientRect().left - textRect.right;
+      const luecke = 2 * textZuBild + endTitle.offsetWidth;
+      // Den Teil der Lücke, den Titel-Folie und Einzug schon füllen, abziehen. Nie negativ.
+      rand = Math.max(0, luecke - spaceInEndSlide - textEinzug);
+    }
+
+    gallery.style.setProperty("--galerie-abstand-titel-endprodukt", `${rand}px`);
     // Swiper muss die neuen Folienpositionen kennen, sonst stimmt das Scrollende nicht.
     swiper?.update();
   }
@@ -238,7 +300,10 @@ if (gallery && window.Swiper) {
         && folie !== startSlide?.nextElementSibling
         && !folie.classList.contains("projektfolie--nach-titel")
       ) ?? nextSlide;
-      const normalerAbstand = Math.max(0, parseFloat(getComputedStyle(vergleichsFolie).marginLeft) || 0);
+      // Mit der Variante projektfolie--text-ausserhalb gilt der berechnete zweite Abstand,
+      // sonst der normale Bildabstand.
+      const normalerAbstand = startAbstandZweiter
+        ?? Math.max(0, parseFloat(getComputedStyle(vergleichsFolie).marginLeft) || 0);
       // Um so viel steht das Bild danach am Anfang näher beim Bild davor.
       const schiebeWeg = Math.max(0, luecke - normalerAbstand);
 
@@ -289,6 +354,8 @@ if (gallery && window.Swiper) {
     }
     setEndGap(swiper);
     fitEndTitle();
+    // Vor der Startanimation, weil sie den berechneten Abstand braucht.
+    berechneStartAbstaende(swiper);
     // Erst nach den Messungen: Die Startanimation schiebt die Folien sofort an ihren Startplatz.
     createStartTitleAnimation();
     updateTitle(swiper);

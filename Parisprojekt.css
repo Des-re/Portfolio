@@ -115,6 +115,17 @@ body {
   --start-naeher: 0.2;
 }
 
+/* Variante (z. B. About): Beim Laden sind die Abstände Startbild → zweites Bild
+   und zweites Bild → nächste Folie zusammen so gross, dass die nächste Folie
+   (der Text) genau rechts ausserhalb des Fensters beginnt.
+   Der Wert legt das Verhältnis fest: 0.5 = der erste Abstand ist halb so gross
+   wie der zweite, 1 = beide gleich gross.
+   Parisprojekt.js rechnet die Abstände aus, weil sie von der Fensterbreite abhängen.
+   Gilt nur, wenn nach dem Startbild direkt die Folie mit dem zweiten Titel kommt. Nur Desktop. */
+.projektfolie--text-ausserhalb {
+  --start-abstand-verhaeltnis: 0.5;
+}
+
 /* Das erste Bild bekommt einen eigenen Versatz; danach gilt der normale Abstand. */
 .parisprojekt .projektfolie-start + .swiper-slide {
   margin-left: var(--galerie-abstand-erstes-bild);
@@ -125,15 +136,9 @@ body {
   width: 100vw;
 }
 
-/* Textfolie direkt nach einem Titel (About-Seite): nur so breit wie der Text.
-   So beginnt der Text am Folienrand, und Parisprojekt.js kann den Abstand
-   und die Titelmitte genau wie bei «Entwurfsprozess» berechnen.
-   Nur ab 64rem: Darunter stehen die Folien untereinander und brauchen volle Breite. */
-@media (min-width: 64rem) {
-  #galerie .textfolie.projektfolie--nach-titel {
-    width: auto;
-  }
-}
+/* Auch die Textfolie nach einem Titel (About-Seite) ist fensterbreit, mit dem Text
+   in der Mitte: So hat der Text links und rechts gleich viel Luft wie auf den Projektseiten.
+   Parisprojekt.js misst für die Titelmitte den Text selbst, nicht den Folienrand. */
 
 #galerie .projektfolie-start {
   width: calc(100vw - 100px);
