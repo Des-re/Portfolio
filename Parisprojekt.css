@@ -379,6 +379,26 @@ body {
   margin-top: 1rem;
 }
 
+/* About-Seite auf dem Desktop: Der lange Text muss in die Fensterhöhe passen.
+   Nur ab 64rem, weil die Folien nur dort nebeneinander stehen und genau
+   fensterhoch sind. Nur die Textfolie nach dem Titel (= About-Seite),
+   die kurzen Texte der Projektseiten bleiben unverändert. */
+@media (min-width: 64rem) {
+  #galerie .textfolie.projektfolie--nach-titel .projektbeschreibung {
+    /* Schrift schrumpft bei niedrigen Fenstern mit (1.9 % der Fensterhöhe),
+       wird aber nie kleiner als 0.75rem (12px) und nie grösser als normal. */
+    font-size: clamp(0.75rem, 1.9vh, var(--font-size-body));
+    /* Spalte wird bei niedrigen Fenstern breiter, damit der Text weniger Zeilen braucht.
+       clamp(kleinster Wert, Wunschwert, grösster Wert):
+       - kleinster Wert = bisherige Breite, bei hohen Fenstern bleibt alles wie vorher.
+       - Wunschwert wächst, je niedriger das Fenster ist (137.5rem minus 150vh).
+       - grösster Wert = 52em, das sind rund 75 Zeichen pro Zeile, mehr liest sich
+         schlecht. em, damit die Grenze mit der Schrift mitschrumpft.
+         Und höchstens 85vw, damit der Text nie breiter als das Fenster wird. */
+    width: clamp(min(45vw, 48.75rem), calc(137.5rem - 150vh), min(52em, 85vw));
+  }
+}
+
 @media (max-width: 600px) {
   .navigation {
     top: 5vh;
