@@ -78,9 +78,11 @@ if (gallery && window.Swiper) {
       // um einen Teil der Startbild-Breite im Startbild drin (Wert aus dem CSS, z. B. 0.2).
       // Ist der Wert gesetzt (auch 0 = genau aneinander), gilt er statt des normalen Abstands.
       const ueberlagerungWert = getComputedStyle(startSlide).getPropertyValue("--start-ueberlagerung").trim();
+      // Variante projektfolie--bild-naeher: um einen Teil der Startbild-Breite näher (z. B. 0.07).
+      const naeher = parseFloat(getComputedStyle(startSlide).getPropertyValue("--start-naeher")) || 0;
       const startAbstand = ueberlagerungWert !== ""
         ? -(parseFloat(ueberlagerungWert) || 0) * imageWidth
-        : normalerAbstand;
+        : normalerAbstand - naeher * imageWidth;
       const schiebeWeg = Math.max(0, secondImageLeft - imageRight - startAbstand);
 
       startTitleAnimation.fromTo(

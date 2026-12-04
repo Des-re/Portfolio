@@ -108,6 +108,13 @@ body {
   --start-ueberlagerung: 0;
 }
 
+/* Variante: Beim Laden steht das zweite Bild näher als der normale Bildabstand.
+   0.2 = 20 % der Startbild-Breite näher. Der Titel schiebt das Bild danach
+   wie gewohnt an seinen Platz. Nur Desktop. */
+.projektfolie--bild-naeher {
+  --start-naeher: 0.2;
+}
+
 /* Das erste Bild bekommt einen eigenen Versatz; danach gilt der normale Abstand. */
 .parisprojekt .projektfolie-start + .swiper-slide {
   margin-left: var(--galerie-abstand-erstes-bild);
