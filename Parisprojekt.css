@@ -136,14 +136,22 @@ body {
   width: 100vw;
 }
 
-/* Auch die Textfolie nach einem Titel (About-Seite) ist fensterbreit, mit dem Text
-   in der Mitte: So hat der Text links und rechts gleich viel Luft wie auf den Projektseiten.
-   Parisprojekt.js misst für die Titelmitte den Text selbst, nicht den Folienrand.
-   --abstand-titel-text: Abstand Titel → Text als Anteil vom Abstand Text → Bild danach.
-   1 = gleich gross, 0.5 = halb so gross. Der Titel bleibt in der Mitte zwischen
-   Bild davor und Text, darum ändert sich der Abstand Bild → Titel gleich mit. */
+/* Textfolie nach einem Titel (About-Seite).
+   --abstand-titel-text: Abstand Titel → Text als Anteil vom Abstand, den ein Text
+   auf den Projektseiten zum Bild daneben hat. 1 = gleich gross, 0.5 = halb so gross.
+   Der Titel steht in der Mitte zwischen Bild davor und Text, darum ändert sich
+   der Abstand Bild → Titel gleich mit. Parisprojekt.js rechnet damit. */
 #galerie .textfolie.projektfolie--nach-titel {
   --abstand-titel-text: 0.5;
+}
+
+/* Desktop: Die Folie ist nur so breit wie der Text. So steht das Bild danach
+   im normalen Bildabstand (--galerie-abstand-bilder) neben dem Text.
+   Nur ab 64rem: Darunter stehen die Folien untereinander und brauchen volle Breite. */
+@media (min-width: 64rem) {
+  #galerie .textfolie.projektfolie--nach-titel {
+    width: auto;
+  }
 }
 
 #galerie .projektfolie-start {

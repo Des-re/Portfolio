@@ -28,6 +28,9 @@ if (gallery && window.Swiper) {
   // null = Variante nicht aktiv, dann gelten die normalen Startabstände.
   let startAbstandErster = null;
   let startAbstandZweiter = null;
+  // true, wenn nach dem zweiten Titel ein Text kommt (About). Setzt setEndGap.
+  // Dann bleibt der Text ausserhalb des Fensters, bis der Titel angekommen ist.
+  let textNachTitel = false;
 
   // Variante projektfolie--text-ausserhalb (z. B. About):
   // Verteilt den freien Platz rechts vom Startbild auf zwei Abstände: Startbild → zweites Bild
@@ -177,13 +180,19 @@ if (gallery && window.Swiper) {
     // Lücke = 2 × Abstand Titel → Text + Titelbreite.
     const text = afterTitleSlide.querySelector(".projektbeschreibung");
     const bildNachText = afterTitleSlide.nextElementSibling?.querySelector(".projektbild");
-    if (text && bildNachText && endTitle) {
+    textNachTitel = Boolean(text && bildNachText && endTitle);
+    if (textNachTitel) {
       const textRect = text.getBoundingClientRect();
-      // Leerraum links vom Text innerhalb seiner Folie (der Text steht in der Mitte).
+      // Leerraum links vom Text innerhalb seiner Folie (mit width: auto meist 0).
       const textEinzug = textRect.left - afterTitleSlide.getBoundingClientRect().left;
-      const textZuBild = bildNachText.getBoundingClientRect().left - textRect.right;
+      // Abstand Text → Bild, wie ihn ein Text auf den Projektseiten hat:
+      // Dort ist die Textfolie fensterbreit, der Text steht in der Mitte,
+      // danach kommt der normale Bildabstand. Daraus rechnet sich der Abstand Titel → Text.
+      // (Auf der About-Seite selbst steht das Bild näher, siehe Parisprojekt.css.)
+      const normalerBildabstand = parseFloat(getComputedStyle(bildNachText.closest(".swiper-slide")).marginLeft) || 0;
+      const textZuBildProjekte = (gallery.clientWidth - textRect.width) / 2 + normalerBildabstand;
       const anteil = parseFloat(getComputedStyle(afterTitleSlide).getPropertyValue("--abstand-titel-text"));
-      const titelZuText = textZuBild * (Number.isNaN(anteil) ? 1 : anteil);
+      const titelZuText = textZuBildProjekte * (Number.isNaN(anteil) ? 1 : anteil);
       const luecke = 2 * titelZuText + endTitle.offsetWidth;
       // Den Teil der Lücke, den Titel-Folie und Einzug schon füllen, abziehen. Nie negativ.
       rand = Math.max(0, luecke - spaceInEndSlide - textEinzug);
@@ -323,14 +332,24 @@ if (gallery && window.Swiper) {
       // bisEnde: wie weit noch, bis die Mitte der Lücke (am Schluss) in der Galeriemitte steht.
       const lueckeAmAnfang = imageRight + normalerAbstand / 2;
       const bisStart = lueckeAmAnfang - startX;
-      const bisEnde = targetCenter - swiper.width / 2;
+      // Sonderfall About (Text nach dem Titel): Der Titel ist angekommen, wenn der Text
+      // genau am rechten Rand der Galerie steht. Erst beim Weiterscrollen kommt der Text herein.
+      const bisEnde = textNachTitel
+        ? nextImageLeft - swiper.width
+        : targetCenter - swiper.width / 2;
       // Scrollstrecke fürs Auseinandergehen. Mindestens ein Viertel der Galeriebreite,
       // damit die Bewegung auch in schmalen Fenstern nicht ruckartig wird.
       const strecke = Math.max(bisEnde - bisStart, swiper.width / 4);
       const fortschritt = Math.min(1, Math.max(0, -bisStart / strecke));
 
       // Bild danach: von «nah» (fortschritt 0) bis an seinen Platz (fortschritt 1).
-      const versatz = -schiebeWeg * (1 - fortschritt);
+      let versatz = -schiebeWeg * (1 - fortschritt);
+      // Sonderfall About: Der Text darf nie links vom rechten Galerierand stehen, solange
+      // der Titel unterwegs ist. Darum höchstens so nah, dass er genau am Rand beginnt.
+      // Math.min(0, …): Weiter nach rechts als an seinen eigentlichen Platz geht er nie.
+      if (textNachTitel) {
+        versatz = Math.min(0, Math.max(versatz, swiper.width - nextImageLeft));
+      }
       endeGeschobeneFolien.forEach((folie) => folie.style.setProperty("translate", `${versatz}px 0`));
 
       // Titel: in der Mitte zwischen Bild davor und der aktuellen Position des Bildes danach.
